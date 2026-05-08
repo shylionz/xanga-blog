@@ -5,1863 +5,242 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>thyfate's Xanga Blog</title>
     <style>
-        * { box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background: #f5f5f5;
-            line-height: 1.6;
-        }
-        h1 {
-            color: #333;
-            border-bottom: 2px solid #333;
-            padding-bottom: 10px;
-        }
-        .post {
-            background: white;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .post-date {
-            color: #666;
-            font-size: 0.9em;
-        }
-        .post h2 {
-            margin: 10px 0;
-            color: #222;
-        }
-        .post h2 a {
-            text-decoration: none;
-            color: #222;
-        }
-        .post h2 a:hover {
-            color: #0066cc;
-        }
-        .post-content {
-            color: #444;
-        }
-        .post-content p {
-            margin: 10px 0;
-        }
-        .footer {
-            text-align: center;
-            color: #666;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #ddd;
-        }
-    </style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #f0ebe3;
+        color: #333;
+        line-height: 1.7;
+    }
+    .site-header {
+        background: #2c2c2c;
+        color: white;
+        padding: 24px 20px;
+        text-align: center;
+    }
+    .site-header h1 { font-size: 2em; font-weight: 700; margin-bottom: 4px; }
+    .site-header p { color: #aaa; font-size: 0.95em; }
+    .container {
+        max-width: 860px;
+        margin: 30px auto;
+        padding: 0 16px;
+    }
+    .post-card {
+        background: white;
+        border-radius: 10px;
+        padding: 22px 26px;
+        margin-bottom: 20px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        border-left: 4px solid #c8a96e;
+    }
+    .post-card .post-date {
+        font-size: 0.82em;
+        color: #888;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    .post-card h2 { font-size: 1.2em; margin-bottom: 10px; }
+    .post-card h2 a { text-decoration: none; color: #222; }
+    .post-card h2 a:hover { color: #c8a96e; }
+    .post-preview { color: #555; font-size: 0.95em; }
+    .read-more { display: inline-block; margin-top: 10px; color: #c8a96e; text-decoration: none; font-size: 0.9em; font-weight: 600; }
+    .read-more:hover { text-decoration: underline; }
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 30px 0;
+        flex-wrap: wrap;
+    }
+    .pagination a, .pagination span {
+        padding: 8px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 0.9em;
+        font-weight: 600;
+    }
+    .pagination a { background: white; color: #333; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .pagination a:hover { background: #c8a96e; color: white; }
+    .pagination .current { background: #c8a96e; color: white; }
+    .pagination .dots { color: #999; padding: 8px 4px; }
+    .footer {
+        text-align: center;
+        color: #999;
+        font-size: 0.85em;
+        padding: 30px 0 40px;
+    }
+    /* Post page */
+    .post-nav { margin-bottom: 24px; }
+    .post-nav a { color: #c8a96e; text-decoration: none; font-weight: 600; }
+    .post-nav a:hover { text-decoration: underline; }
+    .post-full {
+        background: white;
+        border-radius: 10px;
+        padding: 32px 36px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .post-full h1 { font-size: 1.7em; margin-bottom: 8px; }
+    .post-full .post-date { color: #888; font-size: 0.85em; margin-bottom: 24px; }
+    .post-body { color: #333; font-size: 1em; line-height: 1.8; }
+    .post-body p { margin-bottom: 14px; }
+    .post-body br { display: block; margin-bottom: 6px; }
+    .post-siblings {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 24px;
+        gap: 12px;
+    }
+    .post-siblings a {
+        background: white;
+        padding: 12px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #555;
+        font-size: 0.88em;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        max-width: 48%;
+    }
+    .post-siblings a:hover { color: #c8a96e; }
+    .post-siblings .label { color: #aaa; font-size: 0.8em; display: block; margin-bottom: 2px; }
+</style>
 </head>
 <body>
-    <h1>thyfate's Xanga Blog</h1>
-    <p>Archive from 2009-2013</p>
-
-    <div class="post">
-        <div class="post-date">April 05, 2013</div>
+    <div class="site-header">
+        <h1>thyfate's Xanga Blog</h1>
+        <p>Archive · 687 posts · 2005–2013</p>
+    </div>
+    <div class="container">
+        
+    <div class="post-card">
+        <div class="post-date">05 Apr 2013</div>
         <h2><a href="posts/ah-li-ga-tok.html">ah li ga tok</a></h2>
-        <div class="post-content">
-            <p>my fans! how have u been? sorry for my absence....i've been busy making a living and getting old....so i tend to forget about you.....</p> <p><br />anyway 2013 is now in its 2nd quarter and my report card shows nothing except for a trip to NZ for CNY vacation and one recent easter trip to Japan, Tokyo. I love tokyo, i really don't know why it took me so long to make a trip there. People are considerate, they even have a sign on the highway to ask you not to horn, for fear of waking up sleepin...
-        </div>
-        <p><a href="posts/ah-li-ga-tok.html">Read more →</a></p>
+        <div class="post-preview">my fans! how have u been? sorry for my absence....i&#x27;ve been busy making a living and getting old....so i tend to forget about you..... anyway 2013 is now in its 2nd quarter and my report card shows nothing except for a trip to NZ for CNY vacation and one recent easter trip to…</div>
+        <a class="read-more" href="posts/ah-li-ga-tok.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">January 31, 2013</div>
+    <div class="post-card">
+        <div class="post-date">31 Jan 2013</div>
         <h2><a href="posts/ranting-about-roof.html">ranting about roof</a></h2>
-        <div class="post-content">
-            <p>My views on politics are largely superficial and I rarely like to engage in such topics given the propensity to get really upset for something you can't change. Lately I've been thinking of migrating, and it came as a surprise to me as well, when I realize I could no longer afford retiring in Singapore if housing prices don't come to a manageable level. Do I want to work myself to death just so that I can own a 'home'? I'm already half dead trying to pay for one six thousand miles away, no ne...
-        </div>
-        <p><a href="posts/ranting-about-roof.html">Read more →</a></p>
+        <div class="post-preview">My views on politics are largely superficial and I rarely like to engage in such topics given the propensity to get really upset for something you can&#x27;t change. Lately I&#x27;ve been thinking of migrating, and it came as a surprise to me as well, when I realize I could no longer…</div>
+        <a class="read-more" href="posts/ranting-about-roof.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">January 17, 2013</div>
+    <div class="post-card">
+        <div class="post-date">17 Jan 2013</div>
         <h2><a href="posts/2013.html">2013</a></h2>
-        <div class="post-content">
-            <p>who knew we would live past 2012.....well, now that i have to start planning for 2013, i have decided it is probably not the year i look forward the most....</p> <p><br />first, it means i'm getting older....can't be immortalized at my funeral as a talent that died young...then again, everyone would be dead like me so that's no one at my eulogy....second, i don't know where i'm headed career wise....seems like a job was too well done that i can now effectively stop.....third.....i have no hom...
-        </div>
-        <p><a href="posts/2013.html">Read more →</a></p>
+        <div class="post-preview">who knew we would live past 2012.....well, now that i have to start planning for 2013, i have decided it is probably not the year i look forward the most.... first, it means i&#x27;m getting older....can&#x27;t be immortalized at my funeral as a talent that died young...then again,…</div>
+        <a class="read-more" href="posts/2013.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">October 28, 2012</div>
+    <div class="post-card">
+        <div class="post-date">28 Oct 2012</div>
         <h2><a href="posts/a-monkey-always-scratch-it-s-butt.html">a monkey always scratch it&#x27;s butt</a></h2>
-        <div class="post-content">
-            The whole family except bobo is out in holiday...with shiny car sitting at the porch, it's due for a long long wax....<br />Bobo has an idea of how long the car travels for its usual wax, lets see if is the same old dua ratus miles,...oh, it is! 170km!...
-        </div>
-        <p><a href="posts/a-monkey-always-scratch-it-s-butt.html">Read more →</a></p>
+        <div class="post-preview">The whole family except bobo is out in holiday...with shiny car sitting at the porch, it&#x27;s due for a long long wax.... Bobo has an idea of how long the car travels for its usual wax, lets see if is the same old dua ratus miles,...oh, it is! 170km!</div>
+        <a class="read-more" href="posts/a-monkey-always-scratch-it-s-butt.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">October 28, 2012</div>
-        <h2><a href="posts/a-monkey-always-scratch-it-s-butt.html">a monkey always scratch it&#x27;s butt</a></h2>
-        <div class="post-content">
-            The whole family except bobo is out in holiday...with shiny car sitting at the porch, it's due for a long long wax....<br />Bobo has an idea of how long the car travels for its usual wax, lets see if is the same old dua ratus miles,......
-        </div>
-        <p><a href="posts/a-monkey-always-scratch-it-s-butt.html">Read more →</a></p>
+    <div class="post-card">
+        <div class="post-date">28 Oct 2012</div>
+        <h2><a href="posts/a-monkey-always-scratch-it-s-butt-1.html">a monkey always scratch it&#x27;s butt</a></h2>
+        <div class="post-preview">The whole family except bobo is out in holiday...with shiny car sitting at the porch, it&#x27;s due for a long long wax.... Bobo has an idea of how long the car travels for its usual wax, lets see if is the same old dua ratus miles,...</div>
+        <a class="read-more" href="posts/a-monkey-always-scratch-it-s-butt-1.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">September 12, 2012</div>
+    <div class="post-card">
+        <div class="post-date">12 Sep 2012</div>
         <h2><a href="posts/weird-and-lazy.html">weird...and lazy</a></h2>
-        <div class="post-content">
-            most of us have our entry to earth detailed on FB....which really helps when we get lazy and stop making efforts to remembers others' birthdays and more importantly, provide a superficial form of sincerity by wishing those we barely know or keep in touch.....<br><br>with most of the work already done for you on FB where they remind you on that very day if someone's birthday is coming up, i'm alittle confused why would people actually wish you days before the actual day?? have we gotten even more...
-        </div>
-        <p><a href="posts/weird-and-lazy.html">Read more →</a></p>
+        <div class="post-preview">most of us have our entry to earth detailed on FB....which really helps when we get lazy and stop making efforts to remembers others&#x27; birthdays and more importantly, provide a superficial form of sincerity by wishing those we barely know or keep in touch..... with most of the…</div>
+        <a class="read-more" href="posts/weird-and-lazy.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">August 25, 2012</div>
+    <div class="post-card">
+        <div class="post-date">25 Aug 2012</div>
         <h2><a href="posts/suay.html">Suay</a></h2>
-        <div class="post-content">
-            Today is a Suay day. Got summon twice.....one for not snuff parking coupon, another for parking illegally....sniff<br /><br />Long time no blog.....hello my fan-see........
-        </div>
-        <p><a href="posts/suay.html">Read more →</a></p>
+        <div class="post-preview">Today is a Suay day. Got summon twice.....one for not snuff parking coupon, another for parking illegally....sniff Long time no blog.....hello my fan-see.....</div>
+        <a class="read-more" href="posts/suay.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">April 20, 2012</div>
-        <h2><a href="posts/berapa-lama-.html">berapa lama?</a></h2>
-        <div class="post-content">
-            it's been a while since i last blogged yeah? miss me? i don't blame u, i'm very missable....;)<br><br>so what shall i blog about today? let's blog all the passing thoughts in my mind right now....<br><br><span style="font-style: italic;">you tell me you want to keep a low profile and not mention my name and then you turn around and drop my name for a quotation?? what a moron</span>....<br><br><span style="font-style: italic;">what makes you think as a manufacturer you can supply me at say $1 dol...
-        </div>
-        <p><a href="posts/berapa-lama-.html">Read more →</a></p>
+    <div class="post-card">
+        <div class="post-date">20 Apr 2012</div>
+        <h2><a href="posts/berapa-lama.html">berapa lama?</a></h2>
+        <div class="post-preview">it&#x27;s been a while since i last blogged yeah? miss me? i don&#x27;t blame u, i&#x27;m very missable....;) so what shall i blog about today? let&#x27;s blog all the passing thoughts in my mind right now.... you tell me you want to keep a low profile and not mention my name and then you turn…</div>
+        <a class="read-more" href="posts/berapa-lama.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">February 26, 2012</div>
+    <div class="post-card">
+        <div class="post-date">26 Feb 2012</div>
         <h2><a href="posts/a-taste-of-india.html">a taste of india</a></h2>
-        <div class="post-content">
-            i have to say, i was not expecting much from my business visit to india....after all, my interaction with its people whilst confined to my previous working relationship, has not been pleasant and like many, i'm guilty of the collective stereotype of the indian culture and accent....so i have to say, this visit has open up my eyes a tiny bit, and my gut alot more....<br><br>i'm here of course to find the nuts....i've heard cautionary tales of dealing with indians, about the chaos....true, there's...
-        </div>
-        <p><a href="posts/a-taste-of-india.html">Read more →</a></p>
+        <div class="post-preview">i have to say, i was not expecting much from my business visit to india....after all, my interaction with its people whilst confined to my previous working relationship, has not been pleasant and like many, i&#x27;m guilty of the collective stereotype of the indian culture and…</div>
+        <a class="read-more" href="posts/a-taste-of-india.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">January 07, 2012</div>
+    <div class="post-card">
+        <div class="post-date">07 Jan 2012</div>
         <h2><a href="posts/the-question-is-why.html">the question is why</a></h2>
-        <div class="post-content">
-            i'm back! back after 3 long weeks of pure bliss of doing nothing but enjoy what retirement must feel like...that is if when i retire i can still eat like a cow, have lotsa energy and bones don't break when i run...and of coz that is if i have enough retirement nest to even lounge for 3 weeks in the mediterranean....<br><br>anyway, when someone borrows something from you on a ultra lame pretext, and does it over and over again and you know that person is lying...what would be the ultimate remedy?...
-        </div>
-        <p><a href="posts/the-question-is-why.html">Read more →</a></p>
+        <div class="post-preview">i&#x27;m back! back after 3 long weeks of pure bliss of doing nothing but enjoy what retirement must feel like...that is if when i retire i can still eat like a cow, have lotsa energy and bones don&#x27;t break when i run...and of coz that is if i have enough retirement nest to even…</div>
+        <a class="read-more" href="posts/the-question-is-why.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">January 03, 2012</div>
+    <div class="post-card">
+        <div class="post-date">03 Jan 2012</div>
         <h2><a href="posts/sof-2.html">Sof 2</a></h2>
-        <div class="post-content">
-            While durian is sleeping, I steal her iPad to blog. So as I was saying , I changed out of my blue jacket and wore a white one. The guys r off our trail but we were too spooked to find a restaurant. So we went to McDonald. Do u know the largest size mgnuggets they have is only 9 pieces? No wonder they r so slim.<br /><br />Next day we drove to Cannes. I didn't dare to drive so durian drove. She found the drive easy and the car had plenty of pick up and power. We later found out if is a three litr...
-        </div>
-        <p><a href="posts/sof-2.html">Read more →</a></p>
+        <div class="post-preview">While durian is sleeping, I steal her iPad to blog. So as I was saying , I changed out of my blue jacket and wore a white one. The guys r off our trail but we were too spooked to find a restaurant. So we went to McDonald. Do u know the largest size mgnuggets they have is only 9…</div>
+        <a class="read-more" href="posts/sof-2.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">January 02, 2012</div>
+    <div class="post-card">
+        <div class="post-date">02 Jan 2012</div>
         <h2><a href="posts/south-of-france.html">South of France</a></h2>
-        <div class="post-content">
-            Happy new year people, or just the one reader out there. Durian and me reached marseille on the cusp of 2012. We rented a compact car in an effort to save money, and the choice was either a golf or a BMW one series. We prayed fervently for a BMW but at las, god decided that durian's luggage is too big and the rental company upgraded our choice to a Citeron c6. If you are wondering what a c6 is, it is not available in Singapore. It looks like a sedan and comes with a gps. So off we go...<br /><br...
-        </div>
-        <p><a href="posts/south-of-france.html">Read more →</a></p>
+        <div class="post-preview">Happy new year people, or just the one reader out there. Durian and me reached marseille on the cusp of 2012. We rented a compact car in an effort to save money, and the choice was either a golf or a BMW one series. We prayed fervently for a BMW but at las, god decided that…</div>
+        <a class="read-more" href="posts/south-of-france.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">December 26, 2011</div>
+    <div class="post-card">
+        <div class="post-date">26 Dec 2011</div>
         <h2><a href="posts/the-tale-of-two-madrid-meals.html">The tale of two Madrid meals</a></h2>
-        <div class="post-content">
-            So today is our last day in madrid. We have spent Christmas eve and day here and the meals we had were largely confined to tapas of 3 varieties - mushroom, prawns, anchovies or calamarie. The average bill including sangria is around 35 euros. So today we were delighted to spent only 4 euros on a cupola of chocolate and coffee with churros, and also 4 glasses of beer with free jamon.<br /><br />For lunch, we were at atocha area, heading to rene Sofia or something to see Picasso. We had pretty goo...
-        </div>
-        <p><a href="posts/the-tale-of-two-madrid-meals.html">Read more →</a></p>
+        <div class="post-preview">So today is our last day in madrid. We have spent Christmas eve and day here and the meals we had were largely confined to tapas of 3 varieties - mushroom, prawns, anchovies or calamarie. The average bill including sangria is around 35 euros. So today we were delighted to spent…</div>
+        <a class="read-more" href="posts/the-tale-of-two-madrid-meals.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">December 15, 2011</div>
-        <h2><a href="posts/did-i-write-that-.html">did i write that?</a></h2>
-        <div class="post-content">
-            i was browsing through my draft emails and i came across something vaguely familiar.....<br><br><!--[if gte mso 9]><xml>    </xml><![endif]--><!--[if gte mso 9]><xml>   Normal  0          false  false  false    EN-SG  X-NONE  X-NONE                                 MicrosoftInternetExplorer4                                     </xml><![endif]--><!--[if gte mso 9]><xml>                                                                                                                                  ...
-        </div>
-        <p><a href="posts/did-i-write-that-.html">Read more →</a></p>
+    <div class="post-card">
+        <div class="post-date">15 Dec 2011</div>
+        <h2><a href="posts/did-i-write-that.html">did i write that?</a></h2>
+        <div class="post-preview">i was browsing through my draft emails and i came across something vaguely familiar..... Normal 0 false false false EN-SG X-NONE X-NONE MicrosoftInternetExplorer4 /* Style Definitions */ table.MsoNormalTable {mso-style-name:&quot;Table Normal&quot;; mso-tstyle-rowband-size:0;…</div>
+        <a class="read-more" href="posts/did-i-write-that.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">December 09, 2011</div>
-        <h2><a href="posts/fight-.html">Fight!</a></h2>
-        <div class="post-content">
-            I came home to a house of silence yesterday. Apparently superboy wanted to hike some more and super girl decided he is too stubborn for his own health and walked off in a huff. The cold war continued today<br /><br />Now, superboy is probably feeling irritated! Flew for 30 years and now with new wings, why don't we give him a brEak. Super girl is probably feeling exasperated too! Never see u much for 30 years and ur wings were about to fall off, so why not give ur wings a break just like the doc...
-        </div>
-        <p><a href="posts/fight-.html">Read more →</a></p>
+    <div class="post-card">
+        <div class="post-date">09 Dec 2011</div>
+        <h2><a href="posts/fight.html">Fight!</a></h2>
+        <div class="post-preview">I came home to a house of silence yesterday. Apparently superboy wanted to hike some more and super girl decided he is too stubborn for his own health and walked off in a huff. The cold war continued today Now, superboy is probably feeling irritated! Flew for 30 years and now…</div>
+        <a class="read-more" href="posts/fight.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">October 28, 2011</div>
+    <div class="post-card">
+        <div class="post-date">28 Oct 2011</div>
         <h2><a href="posts/long-hours.html">long hours</a></h2>
-        <div class="post-content">
-            it has been quite an intense last few days as we learnt that superboy needed a heart bypass....<br>it would have been a touch and go if&nbsp; he has suffered a heart attack, and in a place like jkt, the jam would make getting any help a non-certainty...<br><br>when i found out, i was in the midst of getting my flight arranged for a business trip...the same day where superboy would get the op....supergirl told me i could continue with my trip, but i knew if i had gone, i won't be able to focus kn...
-        </div>
-        <p><a href="posts/long-hours.html">Read more →</a></p>
+        <div class="post-preview">it has been quite an intense last few days as we learnt that superboy needed a heart bypass.... it would have been a touch and go if&amp;nbsp; he has suffered a heart attack, and in a place like jkt, the jam would make getting any help a non-certainty... when i found out, i was in…</div>
+        <a class="read-more" href="posts/long-hours.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">October 23, 2011</div>
+    <div class="post-card">
+        <div class="post-date">23 Oct 2011</div>
         <h2><a href="posts/acceptance.html">acceptance</a></h2>
-        <div class="post-content">
-            There are many expectations along the journey of life. The expectations parents have on a child as he or she grows up. The expectations of what this child should grow up to be, job to have, spouse to marry. The expectations as we enter the work force. The huge salary we expect to be making. The supportive and accomodating boss we expect to land right on our lap. So on and so forth. You can apply that to almost everything you do or have. Friends, family, jobs, pets....etc<br><br>Of course, expect...
-        </div>
-        <p><a href="posts/acceptance.html">Read more →</a></p>
+        <div class="post-preview">There are many expectations along the journey of life. The expectations parents have on a child as he or she grows up. The expectations of what this child should grow up to be, job to have, spouse to marry. The expectations as we enter the work force. The huge salary we expect…</div>
+        <a class="read-more" href="posts/acceptance.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">October 07, 2011</div>
+    <div class="post-card">
+        <div class="post-date">07 Oct 2011</div>
         <h2><a href="posts/it-s-me-but-don-t-feel-like-me.html">it&#x27;s me but don&#x27;t feel like me</a></h2>
-        <div class="post-content">
-            my new job has taken me to places i didn't think i would go, and meet people i wouldn't have met....<br><br>places that are not glamourous, i just deal with it...i come back usually looking dirty and smelly, or so i was told....well, it is no new york or hk....those places usually have less than ideal sanitation equipment and you usually have to contend with the flies to reach the food first<br><br>people i meet...they range from impoverish farmers to powerful but lowly paid governors to powerfu...
-        </div>
-        <p><a href="posts/it-s-me-but-don-t-feel-like-me.html">Read more →</a></p>
+        <div class="post-preview">my new job has taken me to places i didn&#x27;t think i would go, and meet people i wouldn&#x27;t have met.... places that are not glamourous, i just deal with it...i come back usually looking dirty and smelly, or so i was told....well, it is no new york or hk....those places usually have…</div>
+        <a class="read-more" href="posts/it-s-me-but-don-t-feel-like-me.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">September 22, 2011</div>
+    <div class="post-card">
+        <div class="post-date">22 Sep 2011</div>
         <h2><a href="posts/gibberish.html">gibberish</a></h2>
-        <div class="post-content">
-            it's been a long while since i sat down infront of my lappy to blog...not that i have nothing to write, but there's too much traveling and happenings that i'm too lazy to write...<br><br>so let's summarize last week where i spent my birthday taking off to a remote part of indonesia....took me around 7 hours to arrive and was ushered into a VIP room where some local media was waiting. But at las, they were there for my prominent companion and speaking in bahasa so I just smile and nod like i know...
-        </div>
-        <p><a href="posts/gibberish.html">Read more →</a></p>
+        <div class="post-preview">it&#x27;s been a long while since i sat down infront of my lappy to blog...not that i have nothing to write, but there&#x27;s too much traveling and happenings that i&#x27;m too lazy to write... so let&#x27;s summarize last week where i spent my birthday taking off to a remote part of…</div>
+        <a class="read-more" href="posts/gibberish.html">Read more →</a>
     </div>
-
-    <div class="post">
-        <div class="post-date">September 07, 2011</div>
+    <div class="post-card">
+        <div class="post-date">07 Sep 2011</div>
         <h2><a href="posts/an-exception.html">an exception</a></h2>
-        <div class="post-content">
-            usually i take the day off when it comes to the holy day of my existence....<br><br>not this year....i'm going to be stuck in indonesia in some place in sulawesi....<br><br>hiaks...i only hope god rewards me with good nuts<br><br>...
-        </div>
-        <p><a href="posts/an-exception.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 15, 2011</div>
-        <h2><a href="posts/every-mountain-is-a-hill.html">every mountain is a hill</a></h2>
-        <div class="post-content">
-            when you finish climbing one mountain, then u realize it is just a hill and a bigger mountain awaits....<br><br>but to climb the next mountain, does it mean u gotta climb down first?<br><br><br><br>...
-        </div>
-        <p><a href="posts/every-mountain-is-a-hill.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 27, 2011</div>
-        <h2><a href="posts/what-does-a-friendly-loan-mean-to-you-.html">what does a friendly loan mean to you?</a></h2>
-        <div class="post-content">
-            how do we define a friendly loan?<br><br>if your friend is hard up for some emergency fund and you lend him the money, do you subconsciously write it off as charity?<br><br>if your relative borrow money from you to buy house or do business, how would you view it? do you subconsicously write it off as charity too, knowing house prices go up and down and business can go bust?<br><br>then if you are the one who is borrowing the money, would you conveniently forget?<br><br>it never fails to amaze me...
-        </div>
-        <p><a href="posts/what-does-a-friendly-loan-mean-to-you-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 11, 2011</div>
-        <h2><a href="posts/awake-for-28-hours.html">awake for 28 hours</a></h2>
-        <div class="post-content">
-            i took the 6am flight yesterday which means i had to get up at 4am....which means the night before i tried to sleep at 8pm but couldn't so i was really tired...that's ok.....except i didn't fly to KL, or Indo..but to manila.....<br><br>and of coz, i also decided to fly back on the same day at 910pm flight.....i reached the airport at 615pm , and turns out the f#*&amp;ITJ check in counter only open 2 hours before hand...that's fine....except as the queue started to lengthen and u see a bunch of f...
-        </div>
-        <p><a href="posts/awake-for-28-hours.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 08, 2011</div>
-        <h2><a href="posts/7-in-3.html">7 in 3</a></h2>
-        <div class="post-content">
-            i'm in surabaya now waiting for my flight back...did a quite count and realized i would have taken 7 flights by the end of today, just in a span of 3 days....how sick is that? and how sore is my butt now....hiaks<br>...
-        </div>
-        <p><a href="posts/7-in-3.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">June 16, 2011</div>
-        <h2><a href="posts/just-to-add.html">just to add</a></h2>
-        <div class="post-content">
-            &nbsp;work's been intense and time just flies as quickly as hmm, a blink.....half of the year has flew by and very quickly, we will be into 2012, the year of armaggedon some say....if so, why do we work so hard?? <br><br>anyway, yesterday when i was chatting with my ex boss whom i realize is the occasional actor on stage, he said something along the line - <h6 style="font-weight: normal;" class="uiStreamMessage" data-ft="{&quot;type&quot;:1}"><font><font size="3"><span class="messageBody" data-f...
-        </div>
-        <p><a href="posts/just-to-add.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">June 08, 2011</div>
-        <h2><a href="posts/dormant-taxes.html">dormant taxes</a></h2>
-        <div class="post-content">
-            after being a 'fugitive' in the past few years.....i have forgotten the pain of paying taxes....not that i have ever paid alot of taxes to start with....i think i paid like once when i started work in the bank in spore, and it felt painful....then as i entered into unemployment highway, there was no tax to be paid.....then i re-entered work force...and i paid like peanuts....which i don't know if it is really a joy or an embarrassment....<br><br>then i started to be an illegal in many places.......
-        </div>
-        <p><a href="posts/dormant-taxes.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">May 25, 2011</div>
-        <h2><a href="posts/dairy-talk.html">dairy talk</a></h2>
-        <div class="post-content">
-            i went out for dinner with a bunch of diary guys...dun ask me why....<br>so the conversation went like this....<br>me: so usually the cows need to be impregnated to lactate right?<br>diary guy: yes yes<br>me: so you guys only need female cows?<br>diary guy: yes yes<br>me: so what happen to the male cows?<br>diary guy: they are used for meat<br>me: oh, so basically you guys send the male cows to impreganate the ladies and then send them to the slaughterhouse?<br>diary guy looked stunned for a min...
-        </div>
-        <p><a href="posts/dairy-talk.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">May 22, 2011</div>
-        <h2><a href="posts/retribution.html">retribution</a></h2>
-        <div class="post-content">
-            in this world, there's such a thing called karma<br><br>almost a year ago, i laughed at durian's new hair cut...she had a haircut that make her look like she is wearing a helmet....now, i've got the same haircut....not by my own intent, if you are actually wondering...moron<br><br>i got home today, open the door and greeted my half awake aunty slouched across my couch....she blinked slowly...then suddenly opened her eyes wide at me, and started laughing hilariously....you see, i was wearing my p...
-        </div>
-        <p><a href="posts/retribution.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">May 10, 2011</div>
-        <h2><a href="posts/big-apple.html">big apple</a></h2>
-        <div class="post-content">
-            <P>i have officially started work with the new firm and have been on business trip 7 days out of the 10 days that has since passed.....enroute to nyc, my blackberry decided to give itself up to some error software and without a laptop in hand, i was effectively incommunicado until yesterday when i was finally provided a laptop by the firm....</P><P>so far so good....this is the first time i am in new york where the weather is more tolerable...perfect actually, 20 degrees with sunny sky....</P><P...
-        </div>
-        <p><a href="posts/big-apple.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">April 26, 2011</div>
-        <h2><a href="posts/last-day-of-nothing-.html">last day of nothing!</a></h2>
-        <div class="post-content">
-            Today is the last day of my freedom before i start work tomorrow. As usual, my inner work spirit abhors all activities mental and I can feel her panic rising within me as the hours tick away. She should not fear, for she has been sort of been working , with regular conference calls which the americans like to conduct usually at her night time....but well, i'm a chicken<br><br>then again, it is good to start usuing my brain.....i got a feeling the past month of inactivity has resulted in an exces...
-        </div>
-        <p><a href="posts/last-day-of-nothing-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">April 16, 2011</div>
-        <h2><a href="posts/it-s-been-a-while-.html">it&#x27;s been a while!</a></h2>
-        <div class="post-content">
-            it's been a while since my last post...as I enjoyed my days of lesser responsibilities and work, or so i thought....<br>the days passed by quickly, with no hope of getting any real work or intelligence done, to prepare me for the tremendous expectations weighed upon me, by my future employers....my mind is pulling me in one hundred directions, should i meet a friend today, learn bahasa, relearn french, do yoga...kick and punch...so on and so forth....in the end, after going into overdrive at del...
-        </div>
-        <p><a href="posts/it-s-been-a-while-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">April 02, 2011</div>
-        <h2><a href="posts/flirting-.html">flirting?</a></h2>
-        <div class="post-content">
-            i was on facebook playing texas holdem where a bunch of strangers get on and play some poker<br>there's a little chat box where you can see and participate in chatting with the other strangers...i started seeing the following chat which i thot was hilarious and irritating, i felt like joining and ask the woman to buzz off trying to get more flattery while the man is abit weird, as the woman is clearly a married lady....<br><br>Grace: how old are you kenneth/<br>Grace: if you dont mind<br>Kenneth...
-        </div>
-        <p><a href="posts/flirting-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">March 24, 2011</div>
-        <h2><a href="posts/soon-soon.html">soon soon</a></h2>
-        <div class="post-content">
-            i'm alittle overdue in terms of my plan to throw in the letter....supposed to be on monday, but got deferred to wed and now i hope it can be tmr.....<br><br>else it wud have to be next week when i return from a work trip, but i dun feel too good traveling on company a/c and then wave my hand to them after....plus i dun relish being stuck for so long with my patron<br><br>anyhow, let's see.....<br><br>it occurs to me while i was driving today.....why do i always feel like i don't have enough time...
-        </div>
-        <p><a href="posts/soon-soon.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">March 20, 2011</div>
-        <h2><a href="posts/not-that-much.html">not that much</a></h2>
-        <div class="post-content">
-            the weekend was spent contemplating on finances....you sometimes think u make x amount, but in reality after deducting all the expenses, u realize it is really x minus and some more....<br /><br />so basically in view of a pending career move, the slight increment doesn't quite calculate....but its time to move, and no cost benefit calculation can measure the intangible stress and erosion of self esteem by continuing working at this current place....<br /><br />so i gotta really start planning! ...
-        </div>
-        <p><a href="posts/not-that-much.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">March 12, 2011</div>
-        <h2><a href="posts/off-the-shoulders.html">off the shoulders</a></h2>
-        <div class="post-content">
-            i felt the burden off my shoulders, but might soon be replaced by a bigger boulder!<br>anyhow, the time is near....to bam bam bam my boss.....wahahhaah<br><br>...
-        </div>
-        <p><a href="posts/off-the-shoulders.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">March 06, 2011</div>
-        <h2><a href="posts/transition.html">transition</a></h2>
-        <div class="post-content">
-            many things happening and it feels like alittle bit of transition but dunno transit to where....<br>just went to KL, i always like going there....my mind completely shut down and i won't think abt work, or irritating scumbags ....but at las, it is always so short and now i'm back to spore again....<br><br><br>...
-        </div>
-        <p><a href="posts/transition.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">February 24, 2011</div>
-        <h2><a href="posts/shifts.html">shifts</a></h2>
-        <div class="post-content">
-            at home, we have a 3 shift system....<br>morning shift from 8am to 7pm is taken care by mama<br>evening shift 7pm to 1030pm, that's moi....<br>night shift 1030pm to 1230am, that's carrot tho<br><br><br><br>...
-        </div>
-        <p><a href="posts/shifts.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">February 17, 2011</div>
-        <h2><a href="posts/2nd-growth-spurt.html">2nd growth spurt</a></h2>
-        <div class="post-content">
-            thanks to the medication i took a while back...my face is like that of a teenager...second phase of puberty! youth beans.....sniff<br>luckily for me, most of them are on my head....if i shave my head bald, u will see a pimple pate....<br>other than that....life is boring in hot singapore....hopefully the option to hop around the region will materialize soon....so rabbit, hop!!!<br><br>...
-        </div>
-        <p><a href="posts/2nd-growth-spurt.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">February 14, 2011</div>
-        <h2><a href="posts/between-the-rabbit-and-the-tiger.html">between the rabbit and the tiger</a></h2>
-        <div class="post-content">
-            granted the CNY not yet over...but the year of the rabbit started off just as crappy as the tiger has ended....<br><br>lo and behold! my car was kissed once again, and this time forcibly by another brute german....poor thing, she didn't even see it coming....she was just lounging by the kerb, enjoying the good old sunshine, drying herself after the torrential rain has washed away her pimples....damn bam! german benz with no sense of orientation bam into her hinny...and now a new bumper is requre...
-        </div>
-        <p><a href="posts/between-the-rabbit-and-the-tiger.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">February 11, 2011</div>
-        <h2><a href="posts/c-est-fini-.html">c&#x27;est fini!</a></h2>
-        <div class="post-content">
-            yesterday the head of my old division came to spore....round everyone up in the room and drop the news that it's game over....<br>i wasn't surprised, the business wasn't working with indiana being a useless piece of merde....however i was appalled that indiana was still sitting around, oblivious to everyone's shell shocked face and mental state, and telling them how he was going back to his old firm in a month's time....and he is still sitting around, with full access to all confidential informa...
-        </div>
-        <p><a href="posts/c-est-fini-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">February 08, 2011</div>
-        <h2><a href="posts/i-ve-got-a-feeling-.html">i&#x27;ve got a feeling....</a></h2>
-        <div class="post-content">
-            i feel the same as i did in 2003 in the last few months working in the bank....<br><br><br>...
-        </div>
-        <p><a href="posts/i-ve-got-a-feeling-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 28, 2011</div>
-        <h2><a href="posts/bad-tiger.html">bad tiger</a></h2>
-        <div class="post-content">
-            i like tiger cubs, not tiger year....<br><br>today i got into a minor accident...with a bmw driven by an indian...both are at fault so we decided not to claim insurance...haha....<br><br>anyway, i seem to have an 'affinity' with indians....after getting out of one as a boss, i was recently told that i have another one coming as indirect boss, and then now head-on in an accident....<br><br>like my mama say, since i have so much 'affinity', i should marry one....pui pui pui<br><br>...
-        </div>
-        <p><a href="posts/bad-tiger.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 28, 2011</div>
-        <h2><a href="posts/surname.html">surname</a></h2>
-        <div class="post-content">
-            我今年还在这，我就不姓涂！<br>我改姓兔！！<br><br>...
-        </div>
-        <p><a href="posts/surname.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 27, 2011</div>
-        <h2><a href="posts/feels-like-.html">feels like ...</a></h2>
-        <div class="post-content">
-            it doesn't really feel like CNY....i don't feel the bunny spirit this year...didn't buy new clothes, didn't change $ for ang bao.....the festive season doesn't seem to rub off me this year....then again, there's really nothing much to rejoice lately....<br><br>of coz we should be thankful our loved ones are still alive....and irritating the hell out of us.....<br><br>maybe when CNY starts, i will remember what it is like again....huat ah!<br><br><br><br>...
-        </div>
-        <p><a href="posts/feels-like-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 26, 2011</div>
-        <h2><a href="posts/i-wanna-.html">i wanna!</a></h2>
-        <div class="post-content">
-            <span style="color: rgb(255, 191, 128);">I want to break free</span><br style="color: rgb(255, 191, 128);"><span style="color: rgb(255, 191, 128);">I want to break free</span><br style="color: rgb(255, 191, 128);"><span style="color: rgb(255, 191, 128);">I want to break free from your lies</span><br style="color: rgb(255, 191, 128);"><span style="color: rgb(255, 191, 128);">You're so self satisfied I don't need you</span><br style="color: rgb(255, 191, 128);"><span style="color: rgb(255, 191, 12...
-        </div>
-        <p><a href="posts/i-wanna-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 24, 2011</div>
-        <h2><a href="posts/responsibility.html">responsibility</a></h2>
-        <div class="post-content">
-            today i was pretty irked by a co-worker of mine....for some reason, a post was mailed to my old work address and for some reason, another co-worker instead of couriering the mail to my current work place, decided to pass it to this co-worker<br>and this co-worker lost the post....when i asked where it is, he said he must have dropped it...and gave a list of excuse how that could have happen....but never a word of sorry....what if that post was a confidential mail?? <br>guess pple are alot more p...
-        </div>
-        <p><a href="posts/responsibility.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 23, 2011</div>
-        <h2><a href="posts/pourquoi-vous-etes-ici-.html">pourquoi vous etes ici?</a></h2>
-        <div class="post-content">
-            why are you here?<br><br>this question made my blood boiled<br><br>...
-        </div>
-        <p><a href="posts/pourquoi-vous-etes-ici-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 05, 2011</div>
-        <h2><a href="posts/extended-week.html">extended week</a></h2>
-        <div class="post-content">
-            instead of turning up for work...i have an unexpected week leave thanks to my well, failing spareparts<br><br>so this week, i'm taking things easy.....pick up a new coin trick which fooled most of my family only to have me reveal the secret after...so i gotta use that trick on someone else....<br><br><br><br>...
-        </div>
-        <p><a href="posts/extended-week.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 02, 2011</div>
-        <h2><a href="posts/another-year.html">another year</a></h2>
-        <div class="post-content">
-            i was vacationing the past 10 days in Korea, spending xmas and new year in jeju and seoul....it was not my first choice for a holiday destination as i wanted to go japan at first... but i went along anyway since 2 of my other friends wanted to go there....beside the terrible cold, it was minus 6 to minus 14 degrees during the time i was there, korea is not that bad....<br><br>for one, i never really fancy eating korean food in spore....but over there, that's the predominant choice and it is darn...
-        </div>
-        <p><a href="posts/another-year.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">December 21, 2010</div>
-        <h2><a href="posts/long-time.html">long time</a></h2>
-        <div class="post-content">
-            it feels like a long time since i blogged...nothing much exciting to blog about...last weekend i was in KL meeting with bumixed which was great....then today i'm off to korea for a good 10 days<br>if u dun see me back, it is likely i've become a war refugee there....looking for holes to hide, pretty apt since it is soon the year of the rabbit!<br><br>...
-        </div>
-        <p><a href="posts/long-time.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">December 13, 2010</div>
-        <h2><a href="posts/funny.html">funny</a></h2>
-        <div class="post-content">
-            today i had a slow day...and i saw irish online so we chatted....he shared with me about a reality show he once watched in the US which is about this parents who are selecting guys for their daughter becoz she is always dating tattooed crazy fellas....<br>so he shared:<br>' So this guy walked into the room where the parents were, the mom was nice and the dad was asking the hard questions. The dad said 'i don't mind if my daughter dates a short guy'....the guy nodded....then the dad said 'i also ...
-        </div>
-        <p><a href="posts/funny.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">December 08, 2010</div>
-        <h2><a href="posts/how-.html">how?</a></h2>
-        <div class="post-content">
-            how do you draw strength from within when there's no more strength left?<br><br>how do you smile with your mouth stretch end to end, when there's no reason for smiling left?<br><br>how do you fight a good fight when the light at the end of the tunnel, is barely a glimmer?<br><br>hope....just hope....<br><br><br>...
-        </div>
-        <p><a href="posts/how-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">December 03, 2010</div>
-        <h2><a href="posts/funny-sister.html">funny sister</a></h2>
-        <div class="post-content">
-            so han solo is off to her holiday today.....and whilst waiting for her flight, she emailed to durian, her trusted tenant who relayed the email to me....<br /><br />it went something like this: my dearest friend...while we are away, pls take care of our soft toys alive. the cat loves you, but the rabbits love u too!<br /><br />in case u dunno, she has two bunnies and a cat....<br /><br />i thot it was quite funny and endearing how she refers them to her soft toys.....kakakaka<br /><br /><br />...
-        </div>
-        <p><a href="posts/funny-sister.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">November 15, 2010</div>
-        <h2><a href="posts/prob-only-time-.html">prob only time...</a></h2>
-        <div class="post-content">
-            i'm back at PP....and staying at the raffles! first time and prob only time i will ever stay in a raffles....spore raffles is too atas a price....<br>i wonder if the raffles here is similar to the raffles back at home....if so, then there's nothing to marvel about except it has a slight colonial feel in its compound...the rooms feels 70s but it is not dirty or anything...just the decor is kinda old.....the toilet seat is made of wood, so woody feel....<br><br>well, enjoy while it last....<br><br...
-        </div>
-        <p><a href="posts/prob-only-time-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">November 04, 2010</div>
-        <h2><a href="posts/of-men-and-men.html">of men and men</a></h2>
-        <div class="post-content">
-            i have just spent the last 5 days as part of a delegation to understand the business environment of khmer country...of a delegation of 34 people, there were just 4 women....the rest, are mostly self made business men, including several listed companies ceos<br><br>it was a general business mission, and my job was to understand more of the country pertaining to my company's trade....very soon, i was known as the sugar lady and pple wanted to know if i had sold any sugar.....of coz i was there to ...
-        </div>
-        <p><a href="posts/of-men-and-men.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">October 16, 2010</div>
-        <h2><a href="posts/what-a-night.html">what a night</a></h2>
-        <div class="post-content">
-            yesterday was a great day, despite me still feeling under the weather.....morning was spent attending brainy's church wedding, where i was mostly holed up in the children playroom watching the ceremony from inside....and playing with efron my god son!....caught up with friends from uni which sometimes made u wonder where has the time fly to? everyone looks the same still, maybe we are immortal!<br>then brought 38 and efron back to my home where he crawled all over the place and played with my mo...
-        </div>
-        <p><a href="posts/what-a-night.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">October 14, 2010</div>
-        <h2><a href="posts/weak-.html">weak...</a></h2>
-        <div class="post-content">
-            since i came back to spore to work back in april, i must have taken MC for like 8 times....do u know under MOM law, we are entitled 14 days MC? well, in the last 6 mths, i have used up more than half of it...<br><br>i like to think i can be a slacker, but not to this extent.....i hate falling sick this often, when it makes me feel weak and crappy....i like to think it is the crappy air around the office area, being all the way in an industrial estate....maybe i should change jobs just to be heal...
-        </div>
-        <p><a href="posts/weak-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">October 09, 2010</div>
-        <h2><a href="posts/goblets-of-thoughts.html">goblets of thoughts</a></h2>
-        <div class="post-content">
-            as usual, when i have some time on my hand and a laptop on my lap, i like to crap alittle on what's happening in my mundane little life....<br>so the past week have been spent in indonesia....heard that the most vibrant vice trade is in bali...but don't go during raya.....turned out a couple of colleagues who went there hoping to get lucky (though paying for sex is not really a lucky thing?) couldn't find anyone that ply this trade...turned out they all went back home for the festive season....i...
-        </div>
-        <p><a href="posts/goblets-of-thoughts.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">October 03, 2010</div>
-        <h2><a href="posts/last-trip-.html">last trip?</a></h2>
-        <div class="post-content">
-            so i'm back in jkt.....on perhaps the last business trip...at least my last business trip on official palm business....who knows when i'm back next....<br /><br />therefore, i am beginning to enjoy the hotel here....surprisingly, i've been upgraded....perhaps the hotel's farewell gift to me...not like the hotel knows its my last biz trip, they prob hope i come back more often!<br /><br />so now i stone....stone while i can.....i can imagine my future work to be alittle less sedentary for me........
-        </div>
-        <p><a href="posts/last-trip-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">September 27, 2010</div>
-        <h2><a href="posts/weekend.html">weekend</a></h2>
-        <div class="post-content">
-            the previous week cum weekend has been rather exhausting....the week presided over my moving on from one division to another, which brought profound sadness...this sadness should be replaced by absolute anger at the imbeciles and incompetents who ran the business to the ground...but anyway, life goes on and pple moves on....<br>then the weekend was spent waking up at 4am plus on saturday and driving to KL....met 38 and small head, and their little 6 month old....he is so adorable like a little p...
-        </div>
-        <p><a href="posts/weekend.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">September 21, 2010</div>
-        <h2><a href="posts/change-begins.html">change begins</a></h2>
-        <div class="post-content">
-            so my work scope will be changing very soon...how soon, tmr i will have a clearer picture<br><br>so how was my weekend? not bad....was the bridesmaid for ah meng...as i joked, maybe my only chance to walk down the aisle, so i took my time....it was a nice cozy wedding....then dizzy was in town...so i was out with her and durian....planning our korea trip and going to universal studio which by the way, i don't think is worth the ticket price....<br><br>then i'm home at mid night now, trying to sl...
-        </div>
-        <p><a href="posts/change-begins.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">September 14, 2010</div>
-        <h2><a href="posts/older.html">older</a></h2>
-        <div class="post-content">
-            today i turned a year older.....technically, i turn a day older everyday, so it is no biggie<br>what did i do today? nothing much...breakfast meeting with a supplier ...followed by collection of my NRIC....if getting older means my IC picture looks prettier, i sure dun mind getting old....then stone at work.....and went for ah meng wedding rehearsal.....they got me a birthday cake, so plus a banana i got to ease the hunger pangs, it was a pretty good day<br>then my mama flight got delayed, so i ...
-        </div>
-        <p><a href="posts/older.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">September 09, 2010</div>
-        <h2><a href="posts/correlation.html">correlation</a></h2>
-        <div class="post-content">
-            so today i'm sick....the doctor said i'm susceptible to virus infection....i think i'm falling sick more frequently since i'm in singapore...either it is the office, or the envrionment but i supsect a strong correlation to my dislike of the indiana....<br><br>or more succinctly, the fact that there's no clarity and visibility in the work i'm doing, irks me and my immune system....<br><br>other than that....nothing much to report....had dinner yesterday with friends plus one non-friend which made...
-        </div>
-        <p><a href="posts/correlation.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">September 06, 2010</div>
-        <h2><a href="posts/dental-overpriced-.html">dental overpriced!</a></h2>
-        <div class="post-content">
-            today i went to polish my teeth, and was appalled that the price have gone up alot more than i last remembered....the Q&amp;M clinic charged me more than 70 bucks and i'm like what?? the last time i went less than 6 mths ago, it must be 50 dollars, and i was wondering why so high then...how come it went up by so much more?<br>i think i'm skipping this dental chain.....a simple polish and scaling shud not be so expensive...i'm going to KL now to clean my teeth!<br><br>...
-        </div>
-        <p><a href="posts/dental-overpriced-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">September 05, 2010</div>
-        <h2><a href="posts/success.html">success</a></h2>
-        <div class="post-content">
-            today at the reading club, a question was posed on what do we think of success....<br>my teacher shared his thoughts in mandarin, which i shall crudely recall here....<br><br>没有永远的成功<br>只有不停的成长<br><br>自先达到成就<br>才帮成全他人 <br><br>something like that lah....meaning in english, there's no forever success...only forever growth....then we reach our goals, then we can help others to achieve theirs....<br><br>in chinese, it sounds alot more cheem<br><br>...
-        </div>
-        <p><a href="posts/success.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">September 03, 2010</div>
-        <h2><a href="posts/so-efficient.html">so efficient</a></h2>
-        <div class="post-content">
-            one thing i must say, is that our government is pretty efficient....i finally reregister my NRIC 2 days ago, and now they emailed me to say that it is ready for collection...how's that for efficiency?<br><br>other than that.....today's my mom birthday....we went for a nice dinner...then i puked.....how lovely.....<br><br>...
-        </div>
-        <p><a href="posts/so-efficient.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">September 01, 2010</div>
-        <h2><a href="posts/finally-got-a-berry-.html">finally got a berry!</a></h2>
-        <div class="post-content">
-            my dad finally got a blackberry...i'm rather impressed...i still do not know under what circumstances he have gotten the phone. Is it company phone? or personal? if it is company, his company is kinda late in the game isn't it? esp. when the employee is planning to retire....<br><br>anyway, for me...work has been rather busy....and i have been feeling rather stressed....but i shall keep it to myself....and pray for indiana to shoo shoo shoo<br><br>...
-        </div>
-        <p><a href="posts/finally-got-a-berry-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 25, 2010</div>
-        <h2><a href="posts/talk-all-day.html">talk all day</a></h2>
-        <div class="post-content">
-            today i got into my cab and turns out, the driver was this uncle whom picked me up before and had a very interesting career prior to being a taxi driver....we chatted quite abit, him telling me about his son in law who has a plane for leisure....and of the shares he bought and missed opportunities....then he shared that being a taxi driver, he gets to be on ground zero, to see a cross section of people from singapore.....so i said, oh ....so like prostitutes? he said yep! so i asked, do they usu...
-        </div>
-        <p><a href="posts/talk-all-day.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 22, 2010</div>
-        <h2><a href="posts/long-week-.html">long week....</a></h2>
-        <div class="post-content">
-            its been a long long week...mainly from swings from lull to busy period and also i'm dreading to go to work....the mildly  musical indiana accent is irking me....<br>yesterday was pleasant enough, learning some interesting skills to speak slower in the day....supposed to go for a hen party for a dear friend but for some reason, it was cancelled then resuscitated....within that short period, i was made to do something else hence drained and no longer able to attend .....so today, i took it easy.....
-        </div>
-        <p><a href="posts/long-week-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 17, 2010</div>
-        <h2><a href="posts/my-papa.html">my papa</a></h2>
-        <div class="post-content">
-            我的爸爸名姓涂<br>但他真名叫做米老鼠<br>看见什么吃什么<br>见怪不怪我只会sigh<br>讲多骂多也没有用<br>妈妈不怕会怕我？？<br>所以我只能轻轻骂<br>骂我爸爸是只米老鼠<br>非常大只的米老鼠！<br>气死我了！Mickey mouse!<br><br><br><br>...
-        </div>
-        <p><a href="posts/my-papa.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 13, 2010</div>
-        <h2><a href="posts/buck-up-.html">buck up!</a></h2>
-        <div class="post-content">
-            it has been an interesting week.....mr. indiana going in circles around a tree in classic hindi way.....told everyone either we be more creative and show efforts or bye bye division<br>so i'm thinking, who has not been showing efforts? what creativity does he need? it is one thing to tell an individual u either buck up or i fire u, or tell an entire core team that the cease and decease option is real....<br>so now u have a team of pple...out there accelerating their search for new jobs becoz the...
-        </div>
-        <p><a href="posts/buck-up-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 09, 2010</div>
-        <h2><a href="posts/long-weekend.html">long weekend</a></h2>
-        <div class="post-content">
-            it was a relatively good weekend, despite the lack of sleep which i attributed to my overexcitement about heading to the rws casino, as well as just too much thoughts on my head.....anyway, i didn't win or lose in the casino....just completely wasted 24 hrs there breaking even....but it was pretty funny to spend most of my time in the ladies' corner where only women can play and the dealers are men.....most of the women there are aunties and we tagged along with one seemingly lucky aunty playing...
-        </div>
-        <p><a href="posts/long-weekend.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 04, 2010</div>
-        <h2><a href="posts/track-record.html">track record</a></h2>
-        <div class="post-content">
-            i wonder if track record is that important....certainly it does in job searches....and also providing to others some level of comfort with you....<br>so i've been thinking pretty seriously about getting a property...not in spore mind u....i'm not printing money and i can't even afford the down payment in this damn island...but somewhere which felt closer to home, and somewhere which i have a good feeling that things would correct itself back....of coz the prob would be financing....coz no banks ...
-        </div>
-        <p><a href="posts/track-record.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 03, 2010</div>
-        <h2><a href="posts/hero-.html">hero!</a></h2>
-        <div class="post-content">
-            so i'm sensing a seismic change coming my way....maybe subtle i don't know....but things are changing in the industry that i'm in and the trouble is, i don't think my company is changing with it.....paraphrasing a sentence i once read in a pulitzer winning book, i think the sentiments embodied in my company reflects one whom is stuck in the past, and not quite yet reconciled with its diminished standing in the new pecking order of the commodity field....<br>so what does that mean for me? frankly...
-        </div>
-        <p><a href="posts/hero-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 27, 2010</div>
-        <h2><a href="posts/too-lazy-to-find.html">too lazy to find</a></h2>
-        <div class="post-content">
-            so i was reading the straits times the other day and caught the article about younger men now seeking foreign brides....one of the men interviewed, was a professional with good income, which defies the typical norm of an older uneducated male who can't find stupider and incompetent women....<br>so this guy interviewed, whom i can't remember what he said exactly, gave his rationale that dating spore gals is exhausting, u invest alot and they dun marry u...so find a foreign bride, now already can ...
-        </div>
-        <p><a href="posts/too-lazy-to-find.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 22, 2010</div>
-        <h2><a href="posts/who-s-your-sugar-missie.html">who&#x27;s your sugar missie</a></h2>
-        <div class="post-content">
-            so for the last 7 mths, my pay slip has come in a little white envelope, stamped with  'one packet of sugar' on it....well, we are a sugar firm and i thought, my firm was trying to be cute here...so i threw away the envelope every single time<br>so yesterday, i found out that i could exchange the envelope for a bag of high quality 2kg white sugar! so i have literally threw away 12kg worth of sugar....i exchanged my envelope and brought the sugar home....and my mom asked, can we have rice instead...
-        </div>
-        <p><a href="posts/who-s-your-sugar-missie.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 19, 2010</div>
-        <h2><a href="posts/monday.html">monday</a></h2>
-        <div class="post-content">
-            monday is my favourite day now...whY? because that's where entourage, true blood, hung and drop dead diva all aired on the same day, meaning i can download all!!<br><br>other than that....an eye candy was in the office...in the form of a brazilian cutie...male, not female....my colleagues are swooning over him<br><br>me? well, i had 2 full days hanging out with him in PHP, so i'm cool....<br><br>...
-        </div>
-        <p><a href="posts/monday.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 13, 2010</div>
-        <h2><a href="posts/so-full.html">so full</a></h2>
-        <div class="post-content">
-            came home...ate durian....tmr off to jkt...sat play tennis with brainy and blurred...can't wait!<br>i need a movie marathon after the week i had in php....was also in bali for a wedding...3 thousand pple...we were seated by zones...amazing ey?<br><br>...
-        </div>
-        <p><a href="posts/so-full.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 08, 2010</div>
-        <h2><a href="posts/php.html">php</a></h2>
-        <div class="post-content">
-            so i'm in philippines right now....it is quite a nice country, much better than jkt in terms of traffic i think....pple all speaks english....and i see alot of coconuts....<br>now in albay....the volcano here is amazing, so triangular....<br><br> <a target="_blank" href="http://x43.xanga.com/962f873465c34269509319/b214973808.jpg"><img title="P1000940" style="border-style: none; border-width: 0px;" src="http://x43.xanga.com/962f873465c34269509319/z214973808.jpg" width="400"></a> <br><br>...
-        </div>
-        <p><a href="posts/php.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 02, 2010</div>
-        <h2><a href="posts/the-key-.html">the key....</a></h2>
-        <div class="post-content">
-            i read today's paper that said....study have shown that the key to happiness is having more money...and the key to long life is good genes....<br><br>frankly, the key to long life is probably out of my league...genetics is not a choice, it is destined!....plus what's the point of having long life unless u have the key to happiness....<br><br>oh well...something to think abt....<br><br>...
-        </div>
-        <p><a href="posts/the-key-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">June 23, 2010</div>
-        <h2><a href="posts/small-commitment.html">small commitment</a></h2>
-        <div class="post-content">
-            so i've had enough of the public commute back and fro my home and office...granted i haven't really commuted that much since i was lucky to either borrow my mom's car or aminah's car....but each time i get on that bus, i really abhor the time i was wasting...<br>so i decided a month back that i was gonna get a car....and a nice continental car....so i started my lobby project....<br>papa, do u want to share my car? ....papa ha ha.....ask ma ma....so i lobbied back and forth....i didn't really ex...
-        </div>
-        <p><a href="posts/small-commitment.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">June 20, 2010</div>
-        <h2><a href="posts/penang.html">penang</a></h2>
-        <div class="post-content">
-            so i'm in penang now...meant to be just a weekend trip; arrive saturday and depart sunday...however the idiot me bot the tickets wrongly and now i'm stuck here for 2 more days....which meant alot more food to eat!<br>well, we didn't really pig out i think, except well, the last 2 days....hmm, ok, we pigged out then, but not intentionally....<br>on saturday, we woke up at 430am to catch our 7am flight...so we had breakie in the airport....arrive in Penang at our G hotel, a tad too early and the s...
-        </div>
-        <p><a href="posts/penang.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">June 18, 2010</div>
-        <h2><a href="posts/bullshitter.html">bullshitter</a></h2>
-        <div class="post-content">
-            yesterday i test drive a fiat bravo...it has a strange gear box, i don't see the DNR stuff....the seller is a real estate agent who kept talking non stop while i'm driving the car, telling me how fast this car is, i can speed with others, overtake subaru sti and golf gti no problem bllah blah<br>ask him why he want to change car, he say he like powerful car and want to buy golf next....????<br>for an car enthusiast as he proudly acclaimed, he doesn't even know how to open the front of the boot??...
-        </div>
-        <p><a href="posts/bullshitter.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">June 15, 2010</div>
-        <h2><a href="posts/bali-bali.html">bali bali</a></h2>
-        <div class="post-content">
-            i love bali...even though my last 3 trips has been more or less the same...food, sun....relax....<br>this trip i discovered the ribs of naughty nuri's....it is so so good...i never had such tender ribs before, it beats tony romas hands down...<br><br>then of coz, as usual, i fell victim to the heat and bbq food i have been consuming...so now i'm on mc....<br><br>...
-        </div>
-        <p><a href="posts/bali-bali.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">June 09, 2010</div>
-        <h2><a href="posts/bp-.html">bp...</a></h2>
-        <div class="post-content">
-            <P>i was just thinking back in my LSE days, when a professor told us that as a result of rebranding and diversifying into retail business in their kiosks, BP who is formerly known as British Petroleum, rebrand itself as Beyond Petroleum...</P><P>now with the gulf oil leak...i'm thinking to myself...it will be Byebye Petroleum....</P><P>muahahaa, i'm so freaking funny....</P>...
-        </div>
-        <p><a href="posts/bp-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">June 09, 2010</div>
-        <h2><a href="posts/-.html">气死我了！</a></h2>
-        <div class="post-content">
-            <P>so today i flew to the land where my daddy is...and at the custom, the officer asked 'do you have work permit'...so i said no....so he asked, 'when is the last time you are here?' ...so i said i can't remember....then i peered at his computer and i saw my name was red flagged kinda....then he asked 'how often do you come here?' ...so i said i dunno, as often as i come to see my friends and my dad, and i'm going to bali again....all these while i was getting really nervous...then finally he le...
-        </div>
-        <p><a href="posts/-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">June 06, 2010</div>
-        <h2><a href="posts/an-era-of-fb-.html">an era of fb....</a></h2>
-        <div class="post-content">
-            i think facebook is great platform for keeping in touch with people you haven't seen in years, as well as to know what's happening to them during this time....<br>but i get really uncomfortable when i start seeing pple uploading their pictures every few days, not taken by others, but of them taking their own pictures with their mobile and uploading it....like who cares if you have a new hair cut? ...that's just one...<br>you might be like me, where the lines between friends, colleagues and relat...
-        </div>
-        <p><a href="posts/an-era-of-fb-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">June 03, 2010</div>
-        <h2><a href="posts/changes.html">changes</a></h2>
-        <div class="post-content">
-            sometimes i wonder how come time pass so quickly, and at the same time, how things can change so quickly....<br>very soon, i won't be working that much in the land where my daddy is liao.....<br><br><br>...
-        </div>
-        <p><a href="posts/changes.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">May 24, 2010</div>
-        <h2><a href="posts/been-a-while-.html">been a while...</a></h2>
-        <div class="post-content">
-            been a while since i have blogged...the weather in singapore has been freaking hot...i'm worried abt our earth!<br>so what's been happening? nothing much...oh, i polished my teeth the other day....does it bother u that ur dentist talks to u incessantly? i dun mind to be honest except i couldn't respond much except 'uhuh' the whole time....why ask me question why u know u are looking at my tooth and all! <br>then i played tennis over the weekend....as my fren observed, i stood there, run up and d...
-        </div>
-        <p><a href="posts/been-a-while-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">May 17, 2010</div>
-        <h2><a href="posts/weak-liver-.html">weak liver...</a></h2>
-        <div class="post-content">
-            so yesterday me and durian went to kome for fine dining wine tasting experience...and what an experience it was....loads of white wine champagne....cosy setting...excellent prawn with fois gras....and the rest of the evening is pretty much a blur by the time i got back....<br><br>luckily i didn't drive....aminah drop us off and i thot it would only be an hour event....who knows it ended at 11 plus....i think i drop durian off by cab....and i think there's quite a number of doctors at the event.....
-        </div>
-        <p><a href="posts/weak-liver-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">May 16, 2010</div>
-        <h2><a href="posts/6km.html">6km</a></h2>
-        <div class="post-content">
-            <P>so yesterday we went to opp beauty world to meet dragon and his wife....then we got greedy and ate chickie....</P><P>then i thought, why not walked home? since durian is adverse to all sports, making her walk is the only way i can get her to exercise...so walked we did...for 6km ...took me 1hr and 30 mins...then now my foot has blisters...argh</P><P>next time i will wear proper shoes</P>...
-        </div>
-        <p><a href="posts/6km.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">May 11, 2010</div>
-        <h2><a href="posts/june-.html">june...</a></h2>
-        <div class="post-content">
-            i'm looking forward to june...today a friend invited me to his wedding in bali....of coz i say yes...<br>so that week, i will be in PHP then bali...then penang...wahahhaha<br><br>...
-        </div>
-        <p><a href="posts/june-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">May 08, 2010</div>
-        <h2><a href="posts/argh.html">argh</a></h2>
-        <div class="post-content">
-            how's my weekend...went to aaron kuok concert...sat 3rd row from the front....so can see his face quite clearly...pretty handsome fella....<br>then me and durian book ticket to go penang....and i booked the wrong date back...shit...the trouble with stupid budget airlines...u can't change it...story of the lesson? dun book tickets at night when u are tired<br><br>...
-        </div>
-        <p><a href="posts/argh.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">May 01, 2010</div>
-        <h2><a href="posts/4-nites-in-a-row-.html">4 nites in a row...</a></h2>
-        <div class="post-content">
-            i have been sleeping like crap for 4 nites in a row...starting from jakarta and carried forward in KL...<br>am now in cyberview lodge, waiting for brainy to wake up....it was lorry wedding last nite and we were up til 3 am plus catching up ....<br>the air con in my room was alittle annoying....so i couldn't sleep well....now i just stone and wait for brainy and his subaru wrx!<br><br>...
-        </div>
-        <p><a href="posts/4-nites-in-a-row-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">April 27, 2010</div>
-        <h2><a href="posts/losers-.html">losers!</a></h2>
-        <div class="post-content">
-            now in the land where my papa is....watching the biggest loser...it is a strange show....today's episode, they were put in a temptation room where there's loads of food...if they eat the most calories, they get to go home with a personal trainer as a REWARD...<br>it is a stupid show...<br><br>...
-        </div>
-        <p><a href="posts/losers-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">April 18, 2010</div>
-        <h2><a href="posts/i-don-t-get-it.html">i don&#x27;t get it</a></h2>
-        <div class="post-content">
-            i dont' get it....on our govt stats agency, it shows that median nominal resident household income at around S$4850 and average household income at S$6,826...if it is employed household income, then it is around S$7500...<br>how are they able to pay for million dollar condos? of coz not all buy condo lah...but it is amazing how much property prices have shot up to the roof!<br>interest rate is low...what if it goes up? hmmm<br><br><br>...
-        </div>
-        <p><a href="posts/i-don-t-get-it.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">April 18, 2010</div>
-        <h2><a href="posts/degenerating-brain.html">degenerating brain</a></h2>
-        <div class="post-content">
-            <P>i need brain tonic....i set up a brokerage account 2 weeks ago and i can't remember the password anymore....</P><P>this is terrible...time for brain massage!</P>...
-        </div>
-        <p><a href="posts/degenerating-brain.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">April 15, 2010</div>
-        <h2><a href="posts/-.html">再见</a></h2>
-        <div class="post-content">
-            <P style="MARGIN: 0in 0in 10pt" class=MsoNormal><SPAN style="FONT-FAMILY: SimSun; mso-ascii-font-family: Calibri; mso-ascii-theme-font: minor-latin; mso-fareast-font-family: SimSun; mso-fareast-theme-font: minor-fareast; mso-hansi-font-family: Calibri; mso-hansi-theme-font: minor-latin" lang=ZH-CN>其实要写出一篇文章并不难。只要您<SPAN style="FONT-FAMILY: SimSun; mso-ascii-font-family: Calibri; mso-ascii-theme-font: minor-latin; mso-fareast-font-family: SimSun; mso-fareast-theme-font: minor-fareast; mso-hansi-fo...
-        </div>
-        <p><a href="posts/-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">April 14, 2010</div>
-        <h2><a href="posts/closure-.html">closure...</a></h2>
-        <div class="post-content">
-            <P>in a couple more days, i will bade farewell to kl...a city that i started off with the intention of living for 3 months, which ended up as an illegal stay of more than 2 years...oops, did i say illegal? strike that....</P><P>i will definitely miss this place....when i said that, pple asked, oh, so what u do after work....<EM>nothing....</EM>or, oh, where do u go for dinner after work....<EM>nothing, on diet....</EM>or, oh, what do u do on weekends?.....<EM>nothings, but i watch dvds or go win...
-        </div>
-        <p><a href="posts/closure-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">April 10, 2010</div>
-        <h2><a href="posts/wow.html">wow</a></h2>
-        <div class="post-content">
-            <P>today i went to ttt....withdraw money at atm ...</P><P>the uncle infront of me was checking his balance....how did i know it? coz he didn't take any money out when he left...but the screen wasn't well covered, and his balance screamed out to anyone who can see it...</P><P>so i saw it...271k....wow.....can't tell by the way he dressed....</P><P>well well....do one work to accumulate, or not work to receive? i noticed alot of good for nothings just sit there and happily receive...maybe i shud b...
-        </div>
-        <p><a href="posts/wow.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">April 08, 2010</div>
-        <h2><a href="posts/arggggh.html">arggggh</a></h2>
-        <div class="post-content">
-            <P>i came back to my home and room tonight....was going to go to the bath room to put some moisturizer when i saw a black bug scuttering along my floor....my mortal enemy! cockroach!!!</P><P>i quickly closed the door and got my brother to watch it, just in case the roach comes out...rushed down to pick up the insecticide and came back up...opened the door and funnily the dumb roach is still at the same place...and i sprayed the death air on it...in a blink of magic, it disappeared and i knew it ...
-        </div>
-        <p><a href="posts/arggggh.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">April 05, 2010</div>
-        <h2><a href="posts/sweet.html">sweet</a></h2>
-        <div class="post-content">
-            <P>&nbsp;<SPAN style="WIDTH: 0px"></SPAN>got this from a friend in the email...so sweet the picture...</P><P><A href="http://xe1.xanga.com/c1284172c3d78266006054/b212152472.jpg" target=_blank><IMG style="BORDER-RIGHT-WIDTH: 0px; BORDER-TOP-WIDTH: 0px; BORDER-BOTTOM-WIDTH: 0px; BORDER-LEFT-WIDTH: 0px" alt=ATT00001 src="http://xe1.xanga.com/c1284172c3d78266006054/z212152472.jpg" height=400></A></P>...
-        </div>
-        <p><a href="posts/sweet.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">April 03, 2010</div>
-        <h2><a href="posts/titans.html">titans</a></h2>
-        <div class="post-content">
-            clash of titans suck<br>...
-        </div>
-        <p><a href="posts/titans.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">March 29, 2010</div>
-        <h2><a href="posts/slow-and-steady.html">slow and steady</a></h2>
-        <div class="post-content">
-            <P>in a land where things seem to move fast, i seem to be moving very slowly when it comes to the projects i'm doing...</P><P>not that i wanted to, but it takes time to gain traction esp. when it has alot of 'slow' pple around....</P><P>as i read the partnership, a book on gs....someone said and i quote of page 159 " most great ideas develop rather slowly with a few lucky breaks and then gather momentum. Only later do they appear to be the stroke of genius"</P><P>well, things are moving extremel...
-        </div>
-        <p><a href="posts/slow-and-steady.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">March 26, 2010</div>
-        <h2><a href="posts/no-tax-.html">no tax?</a></h2>
-        <div class="post-content">
-            <P>i just remembered i need to file my tax...turns out when i log in to file, they told me i am not required to file....</P><P>wahahahaha</P>...
-        </div>
-        <p><a href="posts/no-tax-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">March 22, 2010</div>
-        <h2><a href="posts/cap-.html">cap!</a></h2>
-        <div class="post-content">
-            <P>ooh! i am in shangrila jkt so many times that they just given me a shangrila cap!</P><P>i can wear it to hide from the sun tomorrow!</P><P>my current goal - learn enough bahasa to scold pple....too many dumb pple making me angry</P>...
-        </div>
-        <p><a href="posts/cap-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">March 19, 2010</div>
-        <h2><a href="posts/the-burden-.html">the burden!</a></h2>
-        <div class="post-content">
-            <P>i was reading the papers comic section where linus of charlie brown quoted saying 'there is no greater burden than a great potential'....i thought that it was rather funny yet true in a way....that's also how you get pile with shit lotsa work becoz of your seemingly 'potential'....then remember years later how they say 'remember him? he used to have such potential, what happened??'.....</P><P>then again, there's many things you can replace 'great potential' with....such as first born, last bo...
-        </div>
-        <p><a href="posts/the-burden-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">March 19, 2010</div>
-        <h2><a href="posts/ouch.html">ouch</a></h2>
-        <div class="post-content">
-            <P>i think i had a bad massage..my thighs feel like i have ran 20km but i didn't do anything! and its aching like hell...</P><P>today as i was checking out of my hotel, another guest was checking out too and overheard me telling the receptionist where i'm headed...maybe he is checking me out...wahaha...anyway, he asked if i'm going to spore and yep, so same flight...but we both had our own cab...i had my silver bird, i thought he had his, so i went off first....see if his bird can catch mine.......
-        </div>
-        <p><a href="posts/ouch.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">March 16, 2010</div>
-        <h2><a href="posts/bucket-list-.html">bucket list?</a></h2>
-        <div class="post-content">
-            <P>today i had brunch with AK and his friends and there's this lady whom have travelled extensively and we were chatting quite abit...she shared with me abt this thing called the bucket list...which she has after watch the movie of the same name by jack nicolson and morgan freeman...it is a list of things u want to do before u kick the bucket aka die....in her case, it is mostly places to see and adrenaline driven adventure to do...</P><P>that makes me think, i should have a bucket list too....p...
-        </div>
-        <p><a href="posts/bucket-list-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">March 15, 2010</div>
-        <h2><a href="posts/dumb-dumb.html">dumb dumb</a></h2>
-        <div class="post-content">
-            <P>i realize the pple where the land my daddy is, are not particularly bright in general....of coz the really bright ones are alot richer than u and me....i now know why my daddy has no hair</P><P>case in point, today my colleague came with the company car and his driver</P><P>waited for us at the lobby so that his driver can drive us in&nbsp;the company car to another place for meeting</P><P>so we met our colleague and he called his driver to come...we waited for 30 mins...turns out the driver ...
-        </div>
-        <p><a href="posts/dumb-dumb.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">March 14, 2010</div>
-        <h2><a href="posts/if-i-m-a-dog-.html">if i&#x27;m a dog....</a></h2>
-        <div class="post-content">
-            <P>i don't remember working so hard or bz for quite a long time now....the last time i worked kinda hard was when i was in my early 20s, in the bank...until 3am....but i dunno why i was working hard then.....just some stupid syndicate deal that has to be closed...now, i realize working hard is not a measure of how late you work, though sometimes it does mean you work pretty late.....even if you are out supposedly socializing, but that's work related....</P><P>so last week , well you know how it ...
-        </div>
-        <p><a href="posts/if-i-m-a-dog-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">March 13, 2010</div>
-        <h2><a href="posts/what-a-week.html">what a week</a></h2>
-        <div class="post-content">
-            <P>the past week has been super duper 'shang sheng' aka hurt body in mandarin for moi...</P><P>it was the annual industry conference and since this is no fashion industry, most of the pple attending the conference are the dumber sex....wahahahha.....kiddin...oink</P><P>so monday, broker drinks at 3pm...followed by cocktail drinks at 7pm....then broker dinner...then back to sleep by midnite</P><P>tuesday, meetings.....gala dinner.....followed by drinks at lunar bar til 3am....</P><P>wed....meetin...
-        </div>
-        <p><a href="posts/what-a-week.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">March 05, 2010</div>
-        <h2><a href="posts/stress.html">stress</a></h2>
-        <div class="post-content">
-            <P>what is stress....stress is when you are unable to sleep in the luxurious setting of a nice hotel.....consecutively for 3 nights....or when you sleep and suddenly wake up in the middle of the night....</P><P>stress is when you have a snake for a boss....and yourself working like a donkey....</P><P>stress is when you seriously feel like resigning just to show the metaphorical middle finger</P><P>stress!!!</P>...
-        </div>
-        <p><a href="posts/stress.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">March 04, 2010</div>
-        <h2><a href="posts/another-day.html">another day</a></h2>
-        <div class="post-content">
-            <P>busy busy.....in the land where my daddy is....</P><P>i learnt that mr O is coming to this place in 2 week's.....i wondered aloud which hotel he will be staying...if I get to stay in the same hotel, maybe i can take&nbsp;a picture with him....or jump infront of him to shake his hand, like how i did with our SM Goh a while back....winning 10 bucks from brainy...</P><P>well, i doubt i can just jump infront of him...prob secret service agent will smash me to the floor thinking that i'm some assa...
-        </div>
-        <p><a href="posts/another-day.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">February 25, 2010</div>
-        <h2><a href="posts/tired.html">tired</a></h2>
-        <div class="post-content">
-            i'm very very tired.....i don't want to work...i want to win toto!...
-        </div>
-        <p><a href="posts/tired.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">February 22, 2010</div>
-        <h2><a href="posts/coughing-bullets.html">coughing bullets</a></h2>
-        <div class="post-content">
-            <P>u know in the movies, when u see the protaganist take a gun and shoot someone...that someone falls on his face and the protaganist shoots at his back a few more times and that dead someone convulse violently as the bullets impacted his back? piang piang piang.....</P><P>well, that's me when i was coughing the whole bloody night....i was lying on my face....cough cough cough...piang piang piang...i bounced up and down on my face as my cough ricochet against the bloody bed....</P>...
-        </div>
-        <p><a href="posts/coughing-bullets.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">February 21, 2010</div>
-        <h2><a href="posts/crap.html">crap</a></h2>
-        <div class="post-content">
-            <P>so i'm back from auckland....and i have been sick for a good 7-8 days now..</P><P>i learnt that when u go see the doctor on CNY, u can either hardly find any open GP clinics, or those that are open, are not very good and charge u sky high prices and try to sell you as much medicines as possible</P><P>so i went to see the doctor again today...turns out i have bronchitis and blah blah blah...i zoned out...</P><P>well, at least not pneumonia...</P>...
-        </div>
-        <p><a href="posts/crap.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">February 14, 2010</div>
-        <h2><a href="posts/damn.html">damn</a></h2>
-        <div class="post-content">
-            <P>gong xi fa cai...first day of new year and i'm down with a bug...dunno what it is but feel like an onset of a full blown virus attack...</P><P>can't find doctors..most 24 clinics are close....and no way i'm going to hospital to see a GP, think i will fall more sick...</P><P>so good luck to my 10 hour flight to nZ</P>...
-        </div>
-        <p><a href="posts/damn.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">February 08, 2010</div>
-        <h2><a href="posts/so-u-think-u-can-exercise-.html">so u think u can exercise?</a></h2>
-        <div class="post-content">
-            i'm bored in the hotel room...so i turned on the tv....it was showing so you think you can dance....<br>i am bored as i said...so i got off my ass and try to mimick their moves....<br>just 1 min and i panted....<br>dancing is tough!<br>i stick to swimming tmr....<br><br>...
-        </div>
-        <p><a href="posts/so-u-think-u-can-exercise-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">February 07, 2010</div>
-        <h2><a href="posts/office-2007.html">office 2007</a></h2>
-        <div class="post-content">
-            <P>have any of u tried the windows office 2007? i hate it</P><P>&nbsp;</P>...
-        </div>
-        <p><a href="posts/office-2007.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">February 04, 2010</div>
-        <h2><a href="posts/bad-taxi-luck-.html">bad taxi luck?</a></h2>
-        <div class="post-content">
-            <P>they say, when good things happen they tend to come in pairs....or groupies? hmm...well, bad things are the same...</P><P>so yesterday i didn't have much luck with taxi....first i told the hotel i needed a cab to the jkt airport...they told me the c class merz cab was out, so was it ok with me if i take the e class merz at 5 dollars more? sure i said...</P><P>then the cab come....no different but just a E at the back...hop in and a stench of sourish sweat overwhelm my little nostrils....arghg...
-        </div>
-        <p><a href="posts/bad-taxi-luck-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">February 01, 2010</div>
-        <h2><a href="posts/blind-side-.html">blind side!</a></h2>
-        <div class="post-content">
-            <P>so today is a holiday in KL...i don't know why it is that case but hell yeah! i like it!</P><P>so i watched the blind side by sandra bullock....it is a lovely film, and i strongly recommend all to watch...</P><P>i doubt it is showing in singapore or kl yet...but u know where to find it...hee hee</P>...
-        </div>
-        <p><a href="posts/blind-side-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 28, 2010</div>
-        <h2><a href="posts/emotional-trading-.html">emotional trading!</a></h2>
-        <div class="post-content">
-            <P>i'm a sucker when it comes to electronic shares trading...the fast blinking changing bid/ask numbers on the screen set my pulse running....makes my palm sweat and then, made me do stupid things...</P><P>my gut been telling me to not touch the shares until Jan is over....but that day at home, i wanted to buy genting shares...my mom was gonna buy but unlike me, she aint pound foolish....she asked me if i want it, i refused...and went to put in my own bid 2 cents lower than her....i thought i di...
-        </div>
-        <p><a href="posts/emotional-trading-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 27, 2010</div>
-        <h2><a href="posts/tablet.html">tablet</a></h2>
-        <div class="post-content">
-            have u heard? the new apple tablet is gonna be called iPad??<br>what are they thinking?<br><br><br><object width="425" height="344"><param name="movie" value="http://www.youtube.com/v/WK2drIylnDw&hl=en_US&fs=1&"></param><param name="allowFullScreen" value="true"></param><param name="allowscriptaccess" value="always"></param><embed src="http://www.youtube.com/v/WK2drIylnDw&hl=en_US&fs=1&" type="application/x-shockwave-flash" allowscriptaccess="always" allowfullscreen="true" width="425" height="34...
-        </div>
-        <p><a href="posts/tablet.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 24, 2010</div>
-        <h2><a href="posts/4-movies.html">4 movies</a></h2>
-        <div class="post-content">
-            <P>so i came back from medan on friday night and over the last 2 days, have watched a total of 4 movies!</P><P>together with OTB who was here over the weekend....so we went to pavilion to watch the jackie chan movie, spy next door...ok lah, can watch if u are bored</P><P>then we went back and bot a ramly burger each...yummy....and watch shinjuku incident....disturbing movie by jackie chan...so we went on to watch it's complicated to dilute the horror of the previous show</P><P>today i went to wa...
-        </div>
-        <p><a href="posts/4-movies.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 21, 2010</div>
-        <h2><a href="posts/rumbling-negative-sentiments-.html">rumbling negative sentiments?</a></h2>
-        <div class="post-content">
-            i've been reading this temaskreview.com website and it seems like there's an undertone of resentment by local born singaporeans towards the foreigners....<br>hmmm.....these sort of sentiments are not uncommon in europe and that's why they have quite strict foreign labour policies...but obviously singapore has thrive in the open door policy which has now slowly backfire with the rising property prices and stagnating salary and dwindling job prospects....<br>hiaks, how to go back home and live com...
-        </div>
-        <p><a href="posts/rumbling-negative-sentiments-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 19, 2010</div>
-        <h2><a href="posts/bad-food.html">bad food</a></h2>
-        <div class="post-content">
-            <P>had some bad sushi on sat nite....stomach started cramping and i thot i had gastrits and brushed it off....</P><P>sunday, interesting bowel movement....so gathered i had food poisoning....but gotta work...so the poison could wait...</P><P>so today finally see the doc....she gave me two days MC but i gave her back 1...off to indo tmr so i dun need the extra mc....</P><P>spent the whole day eating noodles which aiminah told me doesn't help my tummy but worsen it...and watching gossip girl...xox...
-        </div>
-        <p><a href="posts/bad-food.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 15, 2010</div>
-        <h2><a href="posts/smart-or-what-.html">smart or what!</a></h2>
-        <div class="post-content">
-            <P>so for those who have been to the jkt airport, there's really&nbsp; not much things to do if you are stuck there for more than 1 hour....i used to stone in starbucks or get a bowl of ramen in the cafetaria but have noticed that for just 5 usd, i can go to their lounge which is usually for certain local credit card holders....so over there, i get free english papers and biz magazines to read, free food and drinks , free wifi and of coz they have a toilet there too! compare to paying 7.5 at the...
-        </div>
-        <p><a href="posts/smart-or-what-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 14, 2010</div>
-        <h2><a href="posts/bz-bz.html">bz bz</a></h2>
-        <div class="post-content">
-            <P>its been bz bz since i got back from egypt....</P><P>the new year with the new role, i guess i have to learn to be more grown up...</P><P>had a meeting yesterday going thru financials and all, and there's a young lady who was there taking notes and working on the fin. model....i was thinking, in the past, that would be me! luckily those days are behind for now....but never never know</P><P>so now gonna rest and stone.....a plus tard</P>...
-        </div>
-        <p><a href="posts/bz-bz.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 13, 2010</div>
-        <h2><a href="posts/-.html">...</a></h2>
-        <div class="post-content">
-            <P>in jkt now....been busy all day with meetings and hope to have some respite today...</P><P>brought my luo pan! haha...so will be checking out the fengshui of the new office...</P><P>til then....a bien tot</P>...
-        </div>
-        <p><a href="posts/-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 10, 2010</div>
-        <h2><a href="posts/wonders-.html">wonders!</a></h2>
-        <div class="post-content">
-            <P>the couple i met on the nile cruise spoke about embarking on some ancient civilization tour for their 6 year old son....</P><P>so that got me wondering, which are the 7 ancient wonders of the world? so i googled and voila, i come upon 7 ancient wonders of the world, 7 wonders of the middle ages and new 7 wonders of the world!</P><P>from it, i gathered i have been to a few of these wonders without realizing it! the pyramids of coz are the only standing ancient wonders left....so cross that off...
-        </div>
-        <p><a href="posts/wonders-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 08, 2010</div>
-        <h2><a href="posts/hiaks-.html">hiaks....</a></h2>
-        <div class="post-content">
-            <P>my new year resolution is to start looking for new jobs....</P><P>&nbsp;</P>...
-        </div>
-        <p><a href="posts/hiaks-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 03, 2010</div>
-        <h2><a href="posts/c-est-fini-.html">c&#x27;est fini!</a></h2>
-        <div class="post-content">
-            <P>so now i'm back in istanbul....tmr i will be off and back to kl via dubai and singapore...2 transits, how fun.....</P><P>so was it a good holiday so far? well, c'est depends.....i do like istanbul more than egypt in terms of the environment and livability.....i don't think i will visit egypt again, but turkey sure!</P><P>egypt reminds me alittle of indonesia....chaotic traffic....tipping culture....pple coming to ask for money all the time....they love to bargain and try to get away cheating ...
-        </div>
-        <p><a href="posts/c-est-fini-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">January 01, 2010</div>
-        <h2><a href="posts/greetings-in-2010.html">greetings in 2010</a></h2>
-        <div class="post-content">
-            <a target="_blank" href="http://x74.xanga.com/dd3f752a72632261484806/b208364963.jpg"><img title="P1000583" style="border-style: none; border-width: 0px;" src="http://x74.xanga.com/dd3f752a72632261484806/z208364963.jpg" width="400"></a> <br>hellow my dear fan-see...i know u must have missed me....u must be wondering where i am no? <br>let me give you a clue...drum roll pls......drrrrrrrrm.....da la....<br> <a target="_blank" href="http://x79.xanga.com/3e0f252076431261485122/b208365241.jpg"><img t...
-        </div>
-        <p><a href="posts/greetings-in-2010.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">December 26, 2009</div>
-        <h2><a href="posts/istanbul.html">istanbul</a></h2>
-        <div class="post-content">
-            <P>so now i'm resting my feet in the hotel....it has been quite a ok trip with pretty mild temperature of around 14 degrees....i walked around the blue mosque, arya sofra or sofa? forgot how to spell....the topaki palace and took a short tour on the bosphorous river or sea....</P><P>i do not see many females....most turks i see are usually men in crowd of 3 to 4....they like to hassle u and say hello and get u to respond....sometimes they wink at u too...i think they are rather harmless....but t...
-        </div>
-        <p><a href="posts/istanbul.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">December 24, 2009</div>
-        <h2><a href="posts/turkey.html">turkey</a></h2>
-        <div class="post-content">
-            <P>ok...i'm here in istanbul now....i haven't got to the wow factor of this place yet...maybe coz the language barrier really stump me...</P><P>then of coz i'm waiting for durian to come ....the turks men like to hassle u to come to their shop, or to ask if u need help etc...i just want to be left in peace and approach them when needed....</P><P>of coz they pretend they dun understand english when giving me my change and trying to rip me off my kebab meal...i'm sticking to street food now since ...
-        </div>
-        <p><a href="posts/turkey.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">December 18, 2009</div>
-        <h2><a href="posts/day-of-not-so-much-reckoning.html">day of not so much reckoning</a></h2>
-        <div class="post-content">
-            <P>it was a holiday yesterday...so it is a good long weekend for me....how did i squander it away? well, poonie was here so i was out eating with her...didn't know i could walk all the way to jalan imbi and back...my calf muscles look defined now...</P><P>of coz then i became the ultimate couch potato by sitting at home and finishing off the vampire diaries on my lappy last nite.....</P><P>this morning.....well, i'm now at pavilion drinking starbucks and using their free wi fi...but interesting ...
-        </div>
-        <p><a href="posts/day-of-not-so-much-reckoning.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">December 12, 2009</div>
-        <h2><a href="posts/conned-.html">conned!</a></h2>
-        <div class="post-content">
-            <P>come to my 3rd dvd of gossip girl...i realized i've been conned....the number of episodes dwindle to 2 episodes per disc and the screen show a lot of black and one tiny box of the actual show...then some is just 1 episode per disc....</P><P>hiaks....i'm not watching...</P>...
-        </div>
-        <p><a href="posts/conned-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">December 11, 2009</div>
-        <h2><a href="posts/gossip-girl.html">gossip girl</a></h2>
-        <div class="post-content">
-            <P>i was in medan so a perennial pirate as i was, couldn't resist to go to the warehouse to pick up some dvd....</P><P>so i bought season 1 of gossip girl...i'm hooked! thanks brainy...u were right!</P><P>other than that.....nothing much, i think i am suffering from a mild form of cholera....and official announcement of my new role has been made....and snide remarks are filtering through...that's work life i guess....</P><P>time to learn bahasa ....</P>...
-        </div>
-        <p><a href="posts/gossip-girl.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">December 09, 2009</div>
-        <h2><a href="posts/duh.html">duh</a></h2>
-        <div class="post-content">
-            <P>so last week i got a video cam for myself and a camera for my brother....</P><P>we jabbed at him on how we got him belated birthday present but we never get anything from him....</P><P>in response to me where i said ' you never give me birthday present!', he said 'got....', then very slowly and deliberating he added 'an sms'.....</P><P>i could have box him at that...but that's quite witty i thought</P><P>now in medan...the noodles here are really nice!</P>...
-        </div>
-        <p><a href="posts/duh.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">December 05, 2009</div>
-        <h2><a href="posts/night-butterflies.html">night butterflies</a></h2>
-        <div class="post-content">
-            <P>it was a rather interesting thursday night for me in bali a couple of days ago....my first hand close encounter with how well, wondering how to say this without sounding like a sexist....oh well, sorrie....men are pigs....not all men, but i'm afraid i will never know how big the percentage is....</P><P>anyway, so the conference as usual was male dominated....so that night i learnt that some traders from another firm booked a villa and my colleague was in charge of getting some kupu kupu malam...
-        </div>
-        <p><a href="posts/night-butterflies.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">December 02, 2009</div>
-        <h2><a href="posts/3rd-time-in-bali.html">3rd time in bali</a></h2>
-        <div class="post-content">
-            <P>so i'm in bali again...my 3rd trip here in the last 5 mths...amazing yeah? prob crazy more likely</P><P>so i'm here for a conference....a conference where 90% are testosteroney men who from what i understand, bulk of them will be having boy's only party come sun set and looking for the nite butterflies to swat with....</P><P>amazing yeah? are most men like this? i dunno....the ones i work with seem to be like that....good pple i wud say...but good is very generic.....u can be kind and also a ...
-        </div>
-        <p><a href="posts/3rd-time-in-bali.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">November 25, 2009</div>
-        <h2><a href="posts/stressful-holiday.html">stressful holiday</a></h2>
-        <div class="post-content">
-            <P>so it has been a very hectic week as i embarked on some serious work which reminded me of my earlier days in my old firm.....coded titles for project and typing out teaser..sometimes we really forgot the skills we picked up as we laboured endlessly in this rat race.....so if u think ur current job teaches u nothing, might not be true! everything will prove its worth at some point....</P><P>so anyway, it was just work and work....and finally tmr i will be on holiday with my family in langkawi....
-        </div>
-        <p><a href="posts/stressful-holiday.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">November 18, 2009</div>
-        <h2><a href="posts/crap-day.html">crap day</a></h2>
-        <div class="post-content">
-            Today is a crap day! Slept little, long queue at check in with idiotic pple trying to cut queue n then when time to open compartment space for luggage a bottle fell out n hit my head!...
-        </div>
-        <p><a href="posts/crap-day.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">November 18, 2009</div>
-        <h2><a href="posts/crap-day.html">crap day</a></h2>
-        <div class="post-content">
-            Today is a crap day! Slept little, long queue at check in with idiotic pple trying to cut queue n then when time to open compartment space for luggage a bottle fell out n hit my head!...
-        </div>
-        <p><a href="posts/crap-day.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">November 12, 2009</div>
-        <h2><a href="posts/massage-thoughts.html">massage thoughts</a></h2>
-        <div class="post-content">
-            So I got my berry n with time to kill at airport n to made nimble my berry thumbs, I shall delight u <BR>With my day in jkt.<BR>So today I decided to reward myself with a massage in the shang. Off I went n place myself in compromising position to be molested. As the music played n my thoughts<BR>Meandered thru the 4 corners of my mind, I wondered when a masseur massages<BR>Someone, wat thoughts drift in her mind? If I am a big fat bloke, will she think<BR>'Yucks, so soft n greasy'?? As she massa...
-        </div>
-        <p><a href="posts/massage-thoughts.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">November 08, 2009</div>
-        <h2><a href="posts/day-of-finger-linkin-.html">day of finger linkin&#x27;</a></h2>
-        <div class="post-content">
-            <P>barely back on friday and about to go off to jkt next tuesday, i decided to take it easy over the weekend....</P><P>yesterday me and colorful cloud went to pavilion....my friend had invited me to the msian international fashion week for her bridal gowns design show....well, i didn't look at the invitation card properly until when i got there...to realize it was a black tie event...well, black tie in a shopping mall....both me and cloud were in jeans and tee....but who cares! so we braved emba...
-        </div>
-        <p><a href="posts/day-of-finger-linkin-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">November 06, 2009</div>
-        <h2><a href="posts/when-tired-resourceful.html">when tired...resourceful</a></h2>
-        <div class="post-content">
-            <P>so i got back at 1am last night....exhausted but i gotta wake up early to meet my boss for some work....granted i stay&nbsp;next door, i can't possibly use traffic as an excuse to go late....</P><P>so today i worked all day and i was really tired....i have been away mostly and haven't stock up my fridge...so coming home i wondered, what to eat</P><P>then i remembered! every friday my apartment cafe gives out free fried rice if we order a drink...so i ordered a bottle of beer to be taken away ...
-        </div>
-        <p><a href="posts/when-tired-resourceful.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">November 04, 2009</div>
-        <h2><a href="posts/wisdom-in-jkt.html">wisdom in jkt</a></h2>
-        <div class="post-content">
-            <P>so i'm in the land where my daddy is...arrived last noon and off tonight.....exchange my book known as wisdom of whores, for my dad's return to depression economics.....hmm, i want my book back...i think it serves as a more entertaining read on the plane...so pak tho, pls remember to bring the book back!</P><P>other than that.....interesting meetings all day yesterday.....this morning i take it easy to blog and watch tv....off to lunch soon!</P>...
-        </div>
-        <p><a href="posts/wisdom-in-jkt.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">November 01, 2009</div>
-        <h2><a href="posts/exhausting-weekend.html">exhausting weekend</a></h2>
-        <div class="post-content">
-            <P>i always find my weekend trips to singapore alot more exhausting than just hanging out here in KL....maybe coz it is just a short&nbsp;2 days and there's all these pple i would love to catch up.....</P><P>this weekend, exhausting it was, was really nice though...on fri caught up over a nice jap dinner with poonie, then with a friend i haven't seen in ages from HK.....that's when i realize the notorious orchard tower is really just opp. forum shopping mall, and not near orchard cineleisure...f...
-        </div>
-        <p><a href="posts/exhausting-weekend.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">October 27, 2009</div>
-        <h2><a href="posts/west-north-wind.html">west north wind</a></h2>
-        <div class="post-content">
-            <P>well....for a while i never understand the meaning of stress...but i think as we grow older, shoulder more responsibilities, this invisible weight does creep upon us....raising our blood pressure, our cholestrol...and slowly, wears us down and for some, bald us....</P><P>so anyway....the past few mths have been stressful....luckily for me, i still have my hair....not sure abt my BP and cholestrol levels though....but i feel like i have aged a few years....</P><P>anyway, the long awaited paper...
-        </div>
-        <p><a href="posts/west-north-wind.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">October 25, 2009</div>
-        <h2><a href="posts/come-on-.html">come on!</a></h2>
-        <div class="post-content">
-            <P>so i got ripped last nite...took a cab from one world hotel in PJ and when i reached my place, the driver pressed a button on his meter and voila, added 10rm onto it...i asked him why, he said coz from hotel so must add...i knew he was bullshitting me, but hey, what am i supposed to say? since it is a company event, i didn't really want get into a fight....but i'm thinking....wtf.....he prob thought i'm a singaporean and easy prey....how come he didn't add the toll into the fare?...hmm</P><P>...
-        </div>
-        <p><a href="posts/come-on-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">October 22, 2009</div>
-        <h2><a href="posts/i-saw-u-good-now-i-see-u-er-not-so.html">i saw u good, now i see u er, not so</a></h2>
-        <div class="post-content">
-            <P>so last nite i saw mister ed online.....by way of background, ed is a small boy (since i'm grand old lady) whom we briefly shared a common failed biz venture together....then he went off to army and everytime when i see him online, he is on some hyped out mlm or internet marketing biz....i think we screwed him up big time.....why? becoz mr. rich, another ex partner in our failed biz venture, then told ed that he would be the youngest millionaire around....perhaps our failed venture didn't pro...
-        </div>
-        <p><a href="posts/i-saw-u-good-now-i-see-u-er-not-so.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">October 20, 2009</div>
-        <h2><a href="posts/automatic-midnight.html">automatic midnight</a></h2>
-        <div class="post-content">
-            i have been waking up automatically after mid night since i got back from europe....i like to chuck it to jet lagness but i think the bigger reason was the nagging thought that the ship i'm on, might be sinking alot faster than i thought...so what shall i do? do nothing or run for safety? where's the net?....i dunno also...
-        </div>
-        <p><a href="posts/automatic-midnight.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">October 17, 2009</div>
-        <h2><a href="posts/hmm.html">hmm</a></h2>
-        <div class="post-content">
-            <P>i wanted to blog about something and suddenly i forgot.....signs of getting old...hiaks</P><P>anyway, i got alot of holidays to clear but abit hard to clear them now....who wants to see the pyramids with me??</P>...
-        </div>
-        <p><a href="posts/hmm.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">October 17, 2009</div>
-        <h2><a href="posts/jet-lag.html">jet lag</a></h2>
-        <div class="post-content">
-            <P>i'm so jet lag now! well,&nbsp;i was yesterday but couldn't blog in time.....today i woke up at 11am and went wandering around for food....</P><P>what's new? pretty much everything at work! but no point boring u with the details....que sera sera, whatever will be will be.....oh, i bump into mag at the heathrow airport.....we were both leaving for singapore on the same flight....except she was on biz class and moi, economy of coz....plus a crying baby next to me.....i think babies just natural...
-        </div>
-        <p><a href="posts/jet-lag.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">October 12, 2009</div>
-        <h2><a href="posts/long-term-forgetfulness-profits-.html">long term forgetfulness = profits?</a></h2>
-        <div class="post-content">
-            <P>so i must have complained a long time ago, well 2years and 6 months about my fustration about buying US stocks and getting slapped with a witholding tax rate when i sold my shares....so during that time, with the reduced amount of cash in that account, i took a tiny position in a gold mining company which my then supervisor was recommending....after i bot it, as my luck would have it, the shares went down by quite a bit and since long term investing are usually short term speculation gone wro...
-        </div>
-        <p><a href="posts/long-term-forgetfulness-profits-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">October 10, 2009</div>
-        <h2><a href="posts/ldn.html">ldn</a></h2>
-        <div class="post-content">
-            <P>well, i'm in london now and abt to fall asleep after&nbsp;a heavy night of nice dinner and wine....</P><P>so rambling off my inebriated or whatever u spell that word brain&nbsp;i now know what sex 38 is carrying in her 5 kg pouch tummy...drum roll pls....my potential god son&nbsp; is a boy!!....well, if they consider me a fit and proper candidate...i proposed to cancel out one of her shopping list of a cot to replace it by a mattress for the floor...</P><P>i met irish and now also become frie...
-        </div>
-        <p><a href="posts/ldn.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">October 07, 2009</div>
-        <h2><a href="posts/paris-paris.html">paris paris</a></h2>
-        <div class="post-content">
-            <P>i am so full now! quack quack....i love the duck here...not the live animal...just the food</P><P>other than that....alot of changes going on.....i keep my fingers crossed.....</P>...
-        </div>
-        <p><a href="posts/paris-paris.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">October 05, 2009</div>
-        <h2><a href="posts/oh-la-la-paris-paris.html">oh la la....paris paris</a></h2>
-        <div class="post-content">
-            <P>so i'm in paris now....while it shud be a happy trip, lotsa happenings in the company has left pple worried and unmotivated....but c'est la vie</P><P>so tmr we have a meeting and i thought oh la la, we can have nice company dinner.....then i got the email that we are invited to a cooking class where we will be preparing dinner.....it might sound fun to u, but for me...it sounds like torture....i hate cooking...and now i am forced to cook to be able to eat...sob sob</P>...
-        </div>
-        <p><a href="posts/oh-la-la-paris-paris.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">October 03, 2009</div>
-        <h2><a href="posts/wrinkle-cream.html">wrinkle cream</a></h2>
-        <div class="post-content">
-            <P>so my dad arrived this morning from italy and i saw that he brought back some DFS cream for my mommy.....it is the brand StriVectin-SD....i recalled seeing this brand around which is pretty expensive.....</P><P>the box said: StriVectin-SD,&nbsp;Intensive Concentrate for Existing Stretch Marks.....so i asked my dad why he got it for my mom...my dad said he doesn't know, just that it is very expensive so he bot.....my mom told him to give it away to someone else.....appropriate response since s...
-        </div>
-        <p><a href="posts/wrinkle-cream.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">October 03, 2009</div>
-        <h2><a href="posts/say-sorry-.html">say sorry!</a></h2>
-        <div class="post-content">
-            <P>so this morning me and bobo my bro went out to do alittle shopping at a heartland mall</P><P>we went back to the car after shopping and as he opened the door, the door touched against the car parked next to us....'Sorry' i heard him say....</P><P>so i asked....'bobo, who are u saying sorry to?'</P><P>bobo replied: 'to the car lor'....</P><P>er.....</P>...
-        </div>
-        <p><a href="posts/say-sorry-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">September 30, 2009</div>
-        <h2><a href="posts/kids-.html">kids!</a></h2>
-        <div class="post-content">
-            well, i seem to be cursed to be seated either next to kids or behind or in front of them....even when i'm not seated next to them, they will be 1 seat away from me at the window seat, and need to go toilet every 30 mins.....<br><br>how to sleep???<br><br><br><br>...
-        </div>
-        <p><a href="posts/kids-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">September 28, 2009</div>
-        <h2><a href="posts/flu-.html">flu!</a></h2>
-        <div class="post-content">
-            i thot i'm strong...swim swim gym gym....no bugs can attack me now! but i was wrong....<br>my throat then felt sore, but i ignored its call....then slowly no more gym....and my head started to swim...<br>so i waited and waited....my body would fight it off no?<br>unfortunately i was disillusioned, as the slight fever gave me hallucination...<br>so today i saw the doc...she gave me some pills<br>and two days' worth of sick leave, but i lost the slip in 10 minutes<br>if my colleagues asked, i woul...
-        </div>
-        <p><a href="posts/flu-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">September 26, 2009</div>
-        <h2><a href="posts/wisdom.html">wisdom</a></h2>
-        <div class="post-content">
-            <P>i really believe wisdom comes with age...of coz some idiots will reject this saying, perhaps becoz they have not gotten wiser themselves or have seen too many idiots like them and not realizing it....</P><P>of coz it comes with experience too.....but true wisdom comes, i think....when you humbly believes that you have really learnt from your mistakes, and that if time is turned back....u will prob still make the same mistake becoz u know there's no other way you are gonna gain that invaluable...
-        </div>
-        <p><a href="posts/wisdom.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">September 24, 2009</div>
-        <h2><a href="posts/tv-season-.html">tv seasoN!</a></h2>
-        <div class="post-content">
-            <P>the great US dramas are back again...House, Heroes.....and some new vampire diaries etc....</P><P>the advent of internet means that most pple no longer follows these shows on regular tv and download them to watch instead...i sure hope this doesn't translate to crap viewership and caused them to can the shows....i was just starting to enjoy dirty sexy money then realize it got canned after 2 seasons....hiaks</P><P>other than that...looking forward to seeing 38 soon!....she is prob the only fri...
-        </div>
-        <p><a href="posts/tv-season-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">September 23, 2009</div>
-        <h2><a href="posts/holidays-blue.html">holidays blue</a></h2>
-        <div class="post-content">
-            <P>the long holiday is over....</P><P>i want another holiday</P><P>i'm going to paris for 2 days</P><P>but it is still not a holiday</P><P>ah crap</P>...
-        </div>
-        <p><a href="posts/holidays-blue.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">September 16, 2009</div>
-        <h2><a href="posts/snippets-of-life.html">snippets of life</a></h2>
-        <div class="post-content">
-            <P>so i'm back from bali....tanned and burnt i think....turns out u have to re-apply the sun block every time u dip into the pool, regardless that the bottle stated in bold Waterproof...</P><P>so anyway...i came back, burnt and older....any wiser? let's recap this trip....</P><P>the trip started in the plane of coz...as&nbsp;we browsed thru the in-flight magazine....we saw a cute penguin picture which prompted durian to comment that the penguin can only be found in er...i think north pole or som...
-        </div>
-        <p><a href="posts/snippets-of-life.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">September 06, 2009</div>
-        <h2><a href="posts/whatever.html">whatever</a></h2>
-        <div class="post-content">
-            <P>so i was up most of the night thanks to my non working air conditioning and a buzz that came from the generator every 5-7 mins....</P><P>so my mind wandered in its vast emptiness.....seeking and searching for something that would soothe me to sleep, occasionally scaring me since may i remind you, it is the hungry ghost festivals....so i thought i helped my mind abit, by trying to find some thing meaningful to search for.....meaning meaning....so what is the meaning of life? in the hollow spac...
-        </div>
-        <p><a href="posts/whatever.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">September 02, 2009</div>
-        <h2><a href="posts/excellent-use-of-resources.html">excellent use of resources</a></h2>
-        <div class="post-content">
-            <P>so i got a huge DHL envelope today couried over....must be A3 size?</P><P>i tored it open, excited and wondering what it contains, since i seldom get mails....</P><P>inside is a small envelope....drumroll pls......my pay slip</P><P>i think it is just so dumb to courier over a small envelop in a big one....or better, just simply post it usuing normal mail....save the tree, save some money</P>...
-        </div>
-        <p><a href="posts/excellent-use-of-resources.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 31, 2009</div>
-        <h2><a href="posts/nothing-much-hair-ado.html">nothing much hair ado</a></h2>
-        <div class="post-content">
-            <P>so i followed durian to her hair stylist yesterday...some A ho celebrity salon....her family members always wow about the hair cuts there, saying u pay more but your hair stay in shape for longer blah blah....honestly, telling me is like preaching to a cow with too much hair</P><P>anyway....i tag along becoz my hair was becoming unsightly....so by the time the stylist came to me, i did my usual 'i leave it in your good hands'.....never say that...after many snips later, i found my hair a tad ...
-        </div>
-        <p><a href="posts/nothing-much-hair-ado.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 28, 2009</div>
-        <h2><a href="posts/home-sweet-food.html">home sweet food</a></h2>
-        <div class="post-content">
-            <P>ah...i'm home and stuffed...my mom cooked lamb chops, stewed preserved vegs and some fish....nothing fanciful but so tasty...</P><P>i can't cook..why? becoz my mom can cook so well....</P><P>i conclude, if u stay with ur parents who can cook, then u can't cook.....i used to be able to cook decently i think when i studied in london...ask 38, she knows!</P><P>&nbsp;</P>...
-        </div>
-        <p><a href="posts/home-sweet-food.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 25, 2009</div>
-        <h2><a href="posts/open-secret.html">open secret</a></h2>
-        <div class="post-content">
-            <P>so i have my french colleagues asking me 'when u going to the land where ur daddy is?' or 'u going to the LWYDI?'</P><P>then this morning i have dutchy smsing me, 'so you are gonna be the cty mgr for LWYDI?'....</P><P>hello, i dun have the details and i'm surprised before i can even make any informed decision, the word has spread...it is abit like assume closing.....it is akin to telling everyone she is pregnant and she will get pregnant eventually....</P>...
-        </div>
-        <p><a href="posts/open-secret.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 24, 2009</div>
-        <h2><a href="posts/fruits.html">fruits</a></h2>
-        <div class="post-content">
-            <P>so i have to go to the land where my daddy is tmr ....and since i have like 4 grapefruits, 4 kiwis and 1 banana left, i have to finish them up</P><P>of coz not all of them...i end up eating 2 grapefruit, 4 kiwis...the rest will be for breakie tmr....hiaks</P>...
-        </div>
-        <p><a href="posts/fruits.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 22, 2009</div>
-        <h2><a href="posts/oh-teddy.html">oh teddy</a></h2>
-        <div class="post-content">
-            <P>so i'm super bored at home.....well, i was out but came back and watched 24....my sweet daddy has got me the rest of the seasons...wahahhaa</P><P>so i went to my room and saw ted....so since i'm so bored...i shall write a tribute to him....</P><P>oh teddy sweet teddy....</P><P>hmmm.....you smell just like me!</P><P>you are always there, never complaining!</P><P>i can box and kick you until you turn grey!</P><P>but luckily you are grey! so no one will know....that i abuses you!</P><P>oh teddy ...
-        </div>
-        <p><a href="posts/oh-teddy.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 22, 2009</div>
-        <h2><a href="posts/24-.html">24!</a></h2>
-        <div class="post-content">
-            <P>i'm starting to watch the series 24....abit long overdue but man it is good! i only got season 1...i want to get the rest!!</P><P>&nbsp;</P><P>&nbsp;</P>...
-        </div>
-        <p><a href="posts/24-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 21, 2009</div>
-        <h2><a href="posts/hungry-.html">hungry!</a></h2>
-        <div class="post-content">
-            <P>so it is the start of the hungry ghost festivals as well as the ramadan season ....</P><P>so there's gonna be alot of hungry ghost and hungry souls around!!</P>...
-        </div>
-        <p><a href="posts/hungry-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 17, 2009</div>
-        <h2><a href="posts/jazz-.html">jazz!</a></h2>
-        <div class="post-content">
-            <P>yesterday i went to the msia philharmonic theatre to check out the preservation hall jazz group...they were a bunch from new orleans and man, it was fun to watch them play....</P><P>i'm never a big fan of jazz music, but i really enjoyed myself last nite...i guess jazz is like beer, acquired taste...haha</P><P>anyway, i learnt a trick today....i now know how to multiply any 2 digits by 11 and come up with very fast answer...</P><P>so say what is 34 x 11...i can tell u right now....374....or 3...
-        </div>
-        <p><a href="posts/jazz-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 15, 2009</div>
-        <h2><a href="posts/quiet.html">Quiet</a></h2>
-        <div class="post-content">
-            So today I planned for a day of quiet contemplation. Had a coffee n bagel for breakie, caught district 9 by meself. It is quite an interesting movie, about aliens immigrants left stranded on earth n housed in a slum like quarters in johhanesburg. I think the movie has a very undertones, about racism etc...catch it if you can<br />so now I stone in starbucks n trying to post this entry on my iPod. I sure hope it works else all my thumbs efforts r wasted. <br />So what's for lunch cum dinner? I ca...
-        </div>
-        <p><a href="posts/quiet.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 15, 2009</div>
-        <h2><a href="posts/quiet.html">Quiet</a></h2>
-        <div class="post-content">
-            So today I planned for a day of quiet contemplation. Had a coffee n bagel for breakie, caught district 9 by meself. It is quite an interesting movie, about aliens immigrants left stranded on earth n housed in a slum like quarters in johhanesburg. I think the movie has a very undertones, about racism etc...catch it if you can<br />so now I stone in starbucks n trying to post this entry on my iPod. I sure hope it works else all my thumbs efforts r wasted. <br />So what's for lunch cum dinner? I ca...
-        </div>
-        <p><a href="posts/quiet.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 14, 2009</div>
-        <h2><a href="posts/better-off-.html">better off...</a></h2>
-        <div class="post-content">
-            <P>i just finished watching the finale of better off ted this morning, yes, at 3am....turns out if u drink half a bottle of wine, hmm, wait, let me correct....me and J shared a bottle of my slovakian wine last evening....so turns out that when u drink that much, but not quite enough, you will be up all nite....</P><P>so that's why i was watching better off ted til 3am in the morning...or was it 5? i don't remember....now i'm half dazed and can't wait to go home and spend my weekend in quiet cont...
-        </div>
-        <p><a href="posts/better-off-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 12, 2009</div>
-        <h2><a href="posts/stoning.html">stoning</a></h2>
-        <div class="post-content">
-            <P>this week has been relatively slow for me.....there's alot of things to do and ponder about, but i am lethargic, no less because i have no clarity on where i am in the next mth or so....or as the story goes lah lah lah</P><P>so i work slowly, but steadily....and listening to my ipod....wahaha</P><P>&nbsp;</P>...
-        </div>
-        <p><a href="posts/stoning.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 08, 2009</div>
-        <h2><a href="posts/smartest-or-dumbest-.html">smartest or dumbest?</a></h2>
-        <div class="post-content">
-            <P>so i'm talking to the eskimo and lamenting the stupidity of his HR division....he made a point that is quite interesting and while it is complete common sense, i thought i would just write it down for future difference which is:</P><P>i rather be the smartest of the dumb lot, then the dumbest of the smart lot.....</P><P>kekekeke</P>...
-        </div>
-        <p><a href="posts/smartest-or-dumbest-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 06, 2009</div>
-        <h2><a href="posts/medan.html">medan</a></h2>
-        <div class="post-content">
-            <P>so i'm in medan now....interesting place, not that bad.....loads of honking going around....traffic nowhere as bad as jakarta....</P><P>haven't had much time to look around to be honest, but was interesting to note that when i was out having supper at this noodle shop, streams of beggars just kept coming to ask for money...my colleague told me one of them has been begging for 20 years....hmm, she doesn't look skinny at all</P><P>medan is supposedly famous for noodles...i'm meeting an ex secon...
-        </div>
-        <p><a href="posts/medan.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 03, 2009</div>
-        <h2><a href="posts/faith-.html">faith?</a></h2>
-        <div class="post-content">
-            yesterday i was chatting online with someone i barely knew...our only shared thing is my former work place.....T seems like a nice fellow enough.....followed his dream to get involve in a industry he barely knew, and in doing so, made certain sacrifices which most won't go for.....<br>yet when speaking to T, i feel that he is not really happy...but he will always say that he is happy learning....and that God will show him a way...or that he knows he is right in the eye of God...hmm...<br>i don't...
-        </div>
-        <p><a href="posts/faith-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 02, 2009</div>
-        <h2><a href="posts/yawnz-.html">yawnz...</a></h2>
-        <div class="post-content">
-            <P>dunno why i have been so tired lately.....anyway, i'm now back at the shang...no more ritz for now...haha....though i think it should be pretty safe....</P><P>i dunno why i took a pair of woollen pants with me for this week...i'm so gonna be boiled....i got a pair of jeans too....i guess i will be wearing alot of jeans for my biz meetings</P>...
-        </div>
-        <p><a href="posts/yawnz-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 01, 2009</div>
-        <h2><a href="posts/i-suck-.html">i suck!</a></h2>
-        <div class="post-content">
-            <P>so today me, han solo, game master and SM played good old tennis....but i suck so much that i was just laughing all the way and howling...ow, aiyoh, tamade, shit man.....at one point, game master and SM gave me and han solo a 4 game advantage....the score? 4-6, 6 to the boys....kekekek</P><P>i think tennis is a game u need to play often,.....if i ever go to the land where my daddy is, i should get meself a tennis coach .....</P><P>&nbsp;</P>...
-        </div>
-        <p><a href="posts/i-suck-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">August 01, 2009</div>
-        <h2><a href="posts/puke-blood.html">puke blood</a></h2>
-        <div class="post-content">
-            <P>very soon, i'm going to stop flying jetstar....last time i flew, delay</P><P>tmr i'm gonna fly, and they delay again...fine, so i called them and changed the time but not seeing my new itinerary on email, i called them again</P><P>the CS claims that my flight is still on original time...then i'm like WTF? then later he said it is at the new time and that since the email there is the travel agent, i'm not authorized to change anything...then i'm like WTF? </P><P>i told him nicely at first and ...
-        </div>
-        <p><a href="posts/puke-blood.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 31, 2009</div>
-        <h2><a href="posts/lucky-day-.html">lucky day!</a></h2>
-        <div class="post-content">
-            <P>so today i'm going back to singapore...and funnily enuff, today must be my lucky day becoz i have aiminah, poonie and&nbsp;OTB all three offering to pick me from airport....excluding my mama....</P><P>so i have to choose 1....the chosen one</P><P>so i told ma ma, <EM>u go home</EM></P><P>i told OTB, <EM>i see u tomo</EM></P><P>i told aiminah,<EM> i dun need u<BR></EM></P><P>so an idiot asked me, what abt poonie? duh! the answer is obvious mah.....durian season some more...</P>...
-        </div>
-        <p><a href="posts/lucky-day-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 29, 2009</div>
-        <h2><a href="posts/ramly-.html">ramly!</a></h2>
-        <div class="post-content">
-            <P>after tasting the first half of the ramly burger with OTB a few weeks ago, i have been craving for it....went on sunday to find it but the stall was closed...</P><P>so yesterday i went for chickie wings and sting ray with a friend at alor, and seeing the sky&nbsp;was still bright, decided to walk back and buy myself a ramly!</P><P>well, despite being super full, i managed to stomach another ramly special....kakkaka</P>...
-        </div>
-        <p><a href="posts/ramly-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 27, 2009</div>
-        <h2><a href="posts/wahaha.html">wahaha</a></h2>
-        <div class="post-content">
-            <P>the cheapo in me has decided not to renew my wifi in the apartment and hence been coming to the office to download instead...however there's a firewall which now i got the IT to rid of, so that i can blog...kekkee</P><P>so what's been happening over the last few days? hmmm....nothing much.....still very much in grey zone.....M has been asked to leave....so there goes my ping pong buddy.....mais c'est la vie lah</P><P>other than that......going back to spore this weekend......and i'm craving f...
-        </div>
-        <p><a href="posts/wahaha.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 19, 2009</div>
-        <h2><a href="posts/luck-out-.html">luck out...</a></h2>
-        <div class="post-content">
-            <P>didn't win 4-D.....my brother theorized that because i had use all my good fortune to avoid the blast, hence i should be on a downhill luck trend...</P><P>gee...thanks bro</P>...
-        </div>
-        <p><a href="posts/luck-out-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 17, 2009</div>
-        <h2><a href="posts/lucky-.html">lucky?</a></h2>
-        <div class="post-content">
-            <P>well....so i got back late last night or wee morning from jakarta....i was gonna stay another night coz the flights were just damn exhausting...but in the end, i decided to just fly back....</P><P>well, lucky i did i think....coz this morning i got an earful from my mom about some hotel blast in jakarta...turned on the tv and hey, that's ritz carlton and marriott being bombed....and i was at the ritz....so if i had flew this morning instead, i prob would be blasted alittle...or alot...i dunno...
-        </div>
-        <p><a href="posts/lucky-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 15, 2009</div>
-        <h2><a href="posts/wahaha.html">wahaha</a></h2>
-        <div class="post-content">
-            i love ritz carlton.....such a nice hotel...and words been spreading i'm gonna be in the land where my daddy is...hmmm........
-        </div>
-        <p><a href="posts/wahaha.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 14, 2009</div>
-        <h2><a href="posts/purple-.html">purple!</a></h2>
-        <div class="post-content">
-            <P>so i'm told on short notice to go to the land where my daddy is...i think my boss is trying to assume close me....to take that job there...anyway, i can't say no! i dun want to go to where my daddy is! so i told the PA to book for me and that i would tell her the returning flight since I have to take another domestic flight somewhere for another meeting....the PA, whom i have a feeling has trouble taking requests from me, told me nope, gotta tell her both legs of flights in order for her to b...
-        </div>
-        <p><a href="posts/purple-.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 12, 2009</div>
-        <h2><a href="posts/watch-weekend.html">watch weekend</a></h2>
-        <div class="post-content">
-            <P>so yesterday OTB and her bro was in KL for a short weekend .....some logistic complications and i invited OTB to stay with me instead and we went around pavilion to window shop for her watch, a little brand whose name&nbsp;sounds like a rolling lexus.....anyway.....one by one we surveyed, cortina lah, sincere lah, hour glass lah....and rolllexus lah....but all gave standard discount ranging from 15-16%.....until woohoo we came to one that gave 20%</P><P>her trading instinct presiding, OTB wan...
-        </div>
-        <p><a href="posts/watch-weekend.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 09, 2009</div>
-        <h2><a href="posts/de-ja-vu.html">de ja vu</a></h2>
-        <div class="post-content">
-            <P>though my title is in french, it is unlikely my next destination is going to be anyway near the french alps.....since my boss has resigned a month ago, i have been patiently awaiting news of my career fate....stay in msia or off to paris....during this time, a new boss was appointed...but i didn't have a clue who to report to which frankly makes no difference since i like to report to everyone what i'm doing....ask my mom, she knows what i'm doing!....anyway, another colleague is gonna reloca...
-        </div>
-        <p><a href="posts/de-ja-vu.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 06, 2009</div>
-        <h2><a href="posts/fruits-and-beach.html">fruits and beach</a></h2>
-        <div class="post-content">
-            <P>So over the weekend,&nbsp;I braved the possibility of H1N1 infection, to board a plane bounded for Bali. Yes, they are out of masks in the pharmacy near where I worked, and yes, they do sell the mask in the airport but at RM10 a piece? My principles rules over my fear of infection, so I faced the air-borned invisible virus head on, mask free, and co-existed with them for 3 hours. I hoped the irritating children seated behind me would have drowned the virus with their screams and cries. I noti...
-        </div>
-        <p><a href="posts/fruits-and-beach.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">July 02, 2009</div>
-        <h2><a href="posts/oh-well.html">oh well</a></h2>
-        <div class="post-content">
-            <P>so today i met with lorraine who's back from hongkong for lunch, together with megat and tev....i can't think of any code names for them....as usual, good to catch up with them......and the food at nero vivo is pretty good....</P><P>what else what else.....oh, i am going to bali tmr...pray that i don't get H1N1....also, i've been subsituting the hersheys chocs instead of pineapples for my pingpong bets...</P><P>then today i had&nbsp;a bet with a broker that the coconut oil would break a certa...
-        </div>
-        <p><a href="posts/oh-well.html">Read more →</a></p>
-    </div>
-
-    <div class="post">
-        <div class="post-date">June 29, 2009</div>
-        <h2><a href="posts/twit-cigs-and-perfume.html">twit, cigs and perfume</a></h2>
-        <div class="post-content">
-            <P>so i finally signed up for a twitter account so that maybe, when i'm up for it, i can follow my favourite celebrities' twits...</P><P>but oddly, i have two idiots following me...i have no idea how they found me and frankly, i have not know how to use it yet....</P><P>then today i also learnt of a freak accident that warns me that cigarettes and perfume are a deadly combo....a trader in another company was apparently in his car when some sales woman sprayed perfume on him (how that come up i d...
-        </div>
-        <p><a href="posts/twit-cigs-and-perfume.html">Read more →</a></p>
-    </div>
-
-    <div class="footer">
-        <p>Originally published on Xanga (2009-2013)</p>
-    </div>
+        <div class="post-preview">usually i take the day off when it comes to the holy day of my existence.... not this year....i&#x27;m going to be stuck in indonesia in some place in sulawesi.... hiaks...i only hope god rewards me with good nuts</div>
+        <a class="read-more" href="posts/an-exception.html">Read more →</a>
+    </div>
+        <div class="pagination">
+<span class="current">1</span>
+<a href="page2.html">2</a>
+<a href="page3.html">3</a>
+<span class="dots">…</span>
+<a href="page35.html">35</a>
+<a href="page2.html">Next →</a>
+</div>
+    </div>
+    <div class="footer">Originally published on Xanga</div>
 </body>
 </html>

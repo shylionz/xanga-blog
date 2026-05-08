@@ -3,65 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>another year - thyfate's Xanga Blog</title>
+    <title>another year — thyfate's Xanga</title>
     <style>
-        * { box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background: #f5f5f5;
-            line-height: 1.6;
-        }
-        .nav {
-            margin-bottom: 20px;
-        }
-        .nav a {
-            text-decoration: none;
-            color: #0066cc;
-        }
-        h1 {
-            color: #333;
-        }
-        .post-date {
-            color: #666;
-            font-size: 0.9em;
-            margin-bottom: 20px;
-        }
-        .post-content {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            color: #333;
-        }
-        .post-content p {
-            margin: 15px 0;
-        }
-        .footer {
-            text-align: center;
-            color: #666;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #ddd;
-        }
-    </style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #f0ebe3;
+        color: #333;
+        line-height: 1.7;
+    }
+    .site-header {
+        background: #2c2c2c;
+        color: white;
+        padding: 24px 20px;
+        text-align: center;
+    }
+    .site-header h1 { font-size: 2em; font-weight: 700; margin-bottom: 4px; }
+    .site-header p { color: #aaa; font-size: 0.95em; }
+    .container {
+        max-width: 860px;
+        margin: 30px auto;
+        padding: 0 16px;
+    }
+    .post-card {
+        background: white;
+        border-radius: 10px;
+        padding: 22px 26px;
+        margin-bottom: 20px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        border-left: 4px solid #c8a96e;
+    }
+    .post-card .post-date {
+        font-size: 0.82em;
+        color: #888;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    .post-card h2 { font-size: 1.2em; margin-bottom: 10px; }
+    .post-card h2 a { text-decoration: none; color: #222; }
+    .post-card h2 a:hover { color: #c8a96e; }
+    .post-preview { color: #555; font-size: 0.95em; }
+    .read-more { display: inline-block; margin-top: 10px; color: #c8a96e; text-decoration: none; font-size: 0.9em; font-weight: 600; }
+    .read-more:hover { text-decoration: underline; }
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 30px 0;
+        flex-wrap: wrap;
+    }
+    .pagination a, .pagination span {
+        padding: 8px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 0.9em;
+        font-weight: 600;
+    }
+    .pagination a { background: white; color: #333; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .pagination a:hover { background: #c8a96e; color: white; }
+    .pagination .current { background: #c8a96e; color: white; }
+    .pagination .dots { color: #999; padding: 8px 4px; }
+    .footer {
+        text-align: center;
+        color: #999;
+        font-size: 0.85em;
+        padding: 30px 0 40px;
+    }
+    /* Post page */
+    .post-nav { margin-bottom: 24px; }
+    .post-nav a { color: #c8a96e; text-decoration: none; font-weight: 600; }
+    .post-nav a:hover { text-decoration: underline; }
+    .post-full {
+        background: white;
+        border-radius: 10px;
+        padding: 32px 36px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .post-full h1 { font-size: 1.7em; margin-bottom: 8px; }
+    .post-full .post-date { color: #888; font-size: 0.85em; margin-bottom: 24px; }
+    .post-body { color: #333; font-size: 1em; line-height: 1.8; }
+    .post-body p { margin-bottom: 14px; }
+    .post-body br { display: block; margin-bottom: 6px; }
+    .post-siblings {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 24px;
+        gap: 12px;
+    }
+    .post-siblings a {
+        background: white;
+        padding: 12px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #555;
+        font-size: 0.88em;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        max-width: 48%;
+    }
+    .post-siblings a:hover { color: #c8a96e; }
+    .post-siblings .label { color: #aaa; font-size: 0.8em; display: block; margin-bottom: 2px; }
+</style>
 </head>
 <body>
-    <div class="nav">
-        <a href="../index.html">← Back to all posts</a>
+    <div class="site-header">
+        <h1>thyfate's Xanga Blog</h1>
+        <p>Archive · 2005–2013</p>
     </div>
-    
-    <h1>another year</h1>
-    <div class="post-date">January 02, 2011</div>
-    
-    <div class="post-content">
-        i was vacationing the past 10 days in Korea, spending xmas and new year in jeju and seoul....it was not my first choice for a holiday destination as i wanted to go japan at first... but i went along anyway since 2 of my other friends wanted to go there....beside the terrible cold, it was minus 6 to minus 14 degrees during the time i was there, korea is not that bad....<br><br>for one, i never really fancy eating korean food in spore....but over there, that's the predominant choice and it is darn tasty...perhaps the spicy kimchi soup tasted alot more delicious when you are freezing your ass off.....but i kinda like the food....shopping wise, we didn't shop much...we spent a great deal of time shuffling between the freezing open space and hopping into any warm looking cafe we can find...and with that, most of our cash went into high margined coffee and tea.....we only shopped for 1 day and i think i will come back to korea to shop....it is alot cheaper on the DFS <br><br>we also went to their traditional spa building where u can choose to play arcade, or hop into one of the salt room to steam urself to soft skin...or the sauna etc....we went to the changing room with me pretty sure i'm not going to the sauna since it means being super naked....durian and dizzy planned to go for the spa anyway but however when we reached the changing room where we were given homogeneous shorts and tops, we saw a great deal of naked pple in the changing room....of all size and shapes, all ages....well, they are all females, so no big deal you think? well.....i think nudity like food, should come in small doses....too much and it is too overwhelming and you start to get nauseous...dizzy and durian are sufficiently tall at above 1.7m....most of the ladies there are pretty short so they could just looked up and only see fuzzy images through their peripheral vision....i did not have such blessings....everything was in line of my perfect 6/6 vision....it makes me have a new year resolution<br><br>and that is....drum roll pls....to exercise and exercise....no way i want to have a saggy butt and foldable tummy.....well, that's really dizzy's suggestion....as we marched into our hmmm....twilight years.....if we are gonna remain single, might as well be hot and single.....hahahhaha<br><br>anyway.....dizzy and durian were sufficiently turned off to keep their prison looking like clothes on....we left within 30 mins....<br><br>new year eve....was uneventful....we didn't really want to party for fear of not knowing how to get home after in a place where english is still not really spoken....so we went back to hotel...caught mummy 3 on tv and slept before 10pm....when i woke up to the new year.....i didn't feel anything....but i guess i should start re-assessing my life at least once a year to decide what's next....life seems short in the tropics....long in the cold....<br><br>while i ponder on......i hope everyone around me lives long and healthy lives! happy new year my tiny tiny audience<br><br>
+    <div class="container">
+        <div class="post-nav"><a href="../index.html">← All posts</a></div>
+        <div class="post-full">
+            <h1>another year</h1>
+            <div class="post-date">02 January 2011</div>
+            <div class="post-body">i was vacationing the past 10 days in Korea, spending xmas and new year in jeju and seoul....it was not my first choice for a holiday destination as i wanted to go japan at first... but i went along anyway since 2 of my other friends wanted to go there....beside the terrible cold, it was minus 6 to minus 14 degrees during the time i was there, korea is not that bad....<br><br>for one, i never really fancy eating korean food in spore....but over there, that's the predominant choice and it is darn tasty...perhaps the spicy kimchi soup tasted alot more delicious when you are freezing your ass off.....but i kinda like the food....shopping wise, we didn't shop much...we spent a great deal of time shuffling between the freezing open space and hopping into any warm looking cafe we can find...and with that, most of our cash went into high margined coffee and tea.....we only shopped for 1 day and i think i will come back to korea to shop....it is alot cheaper on the DFS <br><br>we also went to their traditional spa building where u can choose to play arcade, or hop into one of the salt room to steam urself to soft skin...or the sauna etc....we went to the changing room with me pretty sure i'm not going to the sauna since it means being super naked....durian and dizzy planned to go for the spa anyway but however when we reached the changing room where we were given homogeneous shorts and tops, we saw a great deal of naked pple in the changing room....of all size and shapes, all ages....well, they are all females, so no big deal you think? well.....i think nudity like food, should come in small doses....too much and it is too overwhelming and you start to get nauseous...dizzy and durian are sufficiently tall at above 1.7m....most of the ladies there are pretty short so they could just looked up and only see fuzzy images through their peripheral vision....i did not have such blessings....everything was in line of my perfect 6/6 vision....it makes me have a new year resolution<br><br>and that is....drum roll pls....to exercise and exercise....no way i want to have a saggy butt and foldable tummy.....well, that's really dizzy's suggestion....as we marched into our hmmm....twilight years.....if we are gonna remain single, might as well be hot and single.....hahahhaha<br><br>anyway.....dizzy and durian were sufficiently turned off to keep their prison looking like clothes on....we left within 30 mins....<br><br>new year eve....was uneventful....we didn't really want to party for fear of not knowing how to get home after in a place where english is still not really spoken....so we went back to hotel...caught mummy 3 on tv and slept before 10pm....when i woke up to the new year.....i didn't feel anything....but i guess i should start re-assessing my life at least once a year to decide what's next....life seems short in the tropics....long in the cold....<br><br>while i ponder on......i hope everyone around me lives long and healthy lives! happy new year my tiny tiny audience<br><br></div>
+        </div>
+        <div class="post-siblings"><a href="long-time.html"><span class="label">← Older</span>long time</a><a style="text-align:right" href="extended-week.html"><span class="label">Newer →</span>extended week</a></div>
     </div>
-    
-    <div class="footer">
-        <p>Originally published on Xanga</p>
-    </div>
+    <div class="footer">Originally published on Xanga</div>
 </body>
 </html>

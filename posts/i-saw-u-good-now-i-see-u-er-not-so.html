@@ -3,65 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>i saw u good, now i see u er, not so - thyfate's Xanga Blog</title>
+    <title>i saw u good, now i see u er, not so — thyfate's Xanga</title>
     <style>
-        * { box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background: #f5f5f5;
-            line-height: 1.6;
-        }
-        .nav {
-            margin-bottom: 20px;
-        }
-        .nav a {
-            text-decoration: none;
-            color: #0066cc;
-        }
-        h1 {
-            color: #333;
-        }
-        .post-date {
-            color: #666;
-            font-size: 0.9em;
-            margin-bottom: 20px;
-        }
-        .post-content {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            color: #333;
-        }
-        .post-content p {
-            margin: 15px 0;
-        }
-        .footer {
-            text-align: center;
-            color: #666;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #ddd;
-        }
-    </style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #f0ebe3;
+        color: #333;
+        line-height: 1.7;
+    }
+    .site-header {
+        background: #2c2c2c;
+        color: white;
+        padding: 24px 20px;
+        text-align: center;
+    }
+    .site-header h1 { font-size: 2em; font-weight: 700; margin-bottom: 4px; }
+    .site-header p { color: #aaa; font-size: 0.95em; }
+    .container {
+        max-width: 860px;
+        margin: 30px auto;
+        padding: 0 16px;
+    }
+    .post-card {
+        background: white;
+        border-radius: 10px;
+        padding: 22px 26px;
+        margin-bottom: 20px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        border-left: 4px solid #c8a96e;
+    }
+    .post-card .post-date {
+        font-size: 0.82em;
+        color: #888;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    .post-card h2 { font-size: 1.2em; margin-bottom: 10px; }
+    .post-card h2 a { text-decoration: none; color: #222; }
+    .post-card h2 a:hover { color: #c8a96e; }
+    .post-preview { color: #555; font-size: 0.95em; }
+    .read-more { display: inline-block; margin-top: 10px; color: #c8a96e; text-decoration: none; font-size: 0.9em; font-weight: 600; }
+    .read-more:hover { text-decoration: underline; }
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 30px 0;
+        flex-wrap: wrap;
+    }
+    .pagination a, .pagination span {
+        padding: 8px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 0.9em;
+        font-weight: 600;
+    }
+    .pagination a { background: white; color: #333; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .pagination a:hover { background: #c8a96e; color: white; }
+    .pagination .current { background: #c8a96e; color: white; }
+    .pagination .dots { color: #999; padding: 8px 4px; }
+    .footer {
+        text-align: center;
+        color: #999;
+        font-size: 0.85em;
+        padding: 30px 0 40px;
+    }
+    /* Post page */
+    .post-nav { margin-bottom: 24px; }
+    .post-nav a { color: #c8a96e; text-decoration: none; font-weight: 600; }
+    .post-nav a:hover { text-decoration: underline; }
+    .post-full {
+        background: white;
+        border-radius: 10px;
+        padding: 32px 36px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .post-full h1 { font-size: 1.7em; margin-bottom: 8px; }
+    .post-full .post-date { color: #888; font-size: 0.85em; margin-bottom: 24px; }
+    .post-body { color: #333; font-size: 1em; line-height: 1.8; }
+    .post-body p { margin-bottom: 14px; }
+    .post-body br { display: block; margin-bottom: 6px; }
+    .post-siblings {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 24px;
+        gap: 12px;
+    }
+    .post-siblings a {
+        background: white;
+        padding: 12px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #555;
+        font-size: 0.88em;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        max-width: 48%;
+    }
+    .post-siblings a:hover { color: #c8a96e; }
+    .post-siblings .label { color: #aaa; font-size: 0.8em; display: block; margin-bottom: 2px; }
+</style>
 </head>
 <body>
-    <div class="nav">
-        <a href="../index.html">← Back to all posts</a>
+    <div class="site-header">
+        <h1>thyfate's Xanga Blog</h1>
+        <p>Archive · 2005–2013</p>
     </div>
-    
-    <h1>i saw u good, now i see u er, not so</h1>
-    <div class="post-date">October 22, 2009</div>
-    
-    <div class="post-content">
-        <P>so last nite i saw mister ed online.....by way of background, ed is a small boy (since i'm grand old lady) whom we briefly shared a common failed biz venture together....then he went off to army and everytime when i see him online, he is on some hyped out mlm or internet marketing biz....i think we screwed him up big time.....why? becoz mr. rich, another ex partner in our failed biz venture, then told ed that he would be the youngest millionaire around....perhaps our failed venture didn't provide much warning bells to him about sleazy partners and oversell salesman....</P><P>anyway, so now he is some coach in internet marketing seminars...u know, those seminars that purported what 5 digit income u can make from home just by teaching u the skills to prep your online shop, blog etc for sales?</P><P>so our conversation went along like this last nite:</P><P><EM>me: so what you do ed?</EM></P><P><EM>ed: i'm one of the trainers there</EM></P><P><EM>me: that's pretty good, good career</EM></P><P><EM>ed: yeah</EM></P><P><EM>me: how long you been doing this?</EM></P><P><EM>ed: since army, about 2 years now</EM></P><P><EM>me: so your income good?</EM></P><P><EM>ed: so so only, coz there's profit sharing. So J (his main trainer cum boss) shares with me</EM></P><P><EM>me: so u get at least 5k right? (i know i'm bordering on personal/taboo territory, but i think when u are talking to a boy, u can safely ask that question...haha)</EM></P><P><EM>ed: no....i get x.xk amount (for the curious, it is abt a clerical staff pay with no degree ) for basic to cover</EM></P><P><EM>me: cpf??</EM></P><P><EM>ed: no cpf. my income is not on paper. just verbal</EM></P><P><EM>me: huh? verbal income?? or J tells u verbally abt profit sharing?</EM></P><P><EM>ed: yah, not written on paper. i just got xxk amount last 3 mths for profit</EM></P><P><EM>me: hmm, so including ur profit split, do u get 5k per mth? J's website sounds like he can easily make 10k per mth and he is teaching pple how to do that</EM></P><P><EM>ed: well, i target another xxk by year end...</EM></P><P><EM>me: so that's still below 5k per mth on annum basis. he gives u a car?</EM></P><P><EM>ed: nope, coz i work from home...but i intend to get one next year</EM></P><P><EM>me: so J basically makes alot of money, and has you as a partner, but gives u less than 5k per mth</EM></P><P><EM>ed: yeah</EM></P><P><EM>me: did you set a target with him on how much u want to make?</EM></P><P><EM>ed: never set...haha, just the xxk by year end (which in my opinion, is very low)</EM></P><P><EM>me: hmm, i thot trainers easily make 10k per mth</EM></P><P><EM>ed: if i'm the main trainer, right now J is the main one and he is the one selling the events</EM></P><P><EM>me: you are teaching them how to use internet to make money right?</EM></P><P><EM>ed: yeah</EM></P><P><EM>me: then why aren't u using internet to do biz urself? </EM></P><P><EM>ed: i'm running J's empire, where got time to run mine?</EM></P><P><EM>me: you run his empire and you are not paid for it, hmmm</EM></P><P><EM>ed: slowly next year come, i can do mine liao. that's why i told him not to put my name on paper and stuck in his company</EM></P><P><EM>me: you told him that? that he want to put u as partner on paper and u said no??</EM></P><P><EM>ed: partner don't earn as much as him, so why want to stay right? might as do my own and employ staff to run my own company</EM></P><P><EM>me: haha...if you think that's the better way</EM></P><P>reading the above, well, not entirely verbatim, i edited for ease of sharing....i dunno what to think of ed....and also realize alot of these trainers out there&nbsp;claiming to teach u how to make money for a nice chunk of ur savings in return, are just hocus pocus, most of them living in their la la land that one day they will have a nice empire on their own...</P><P>i wish ed the best....the beauty of youth is that we easily get suck into our world of idealism and grandeur of our deluded empire building plans...slap u a few times, u shud wake up right? i guess wisdom do comes with age and experience, but in some case, alot longer time and painful lessons are required...</P><P>of coz i might be wrong, when ed become a millionaire, i will be sure to update u all and bang my head against the wall!</P><P><EM></EM>&nbsp;</P><P><EM></EM>&nbsp;</P><P><EM></EM>&nbsp;</P><P><EM></EM>&nbsp;</P><P><EM></EM>&nbsp;</P>
+    <div class="container">
+        <div class="post-nav"><a href="../index.html">← All posts</a></div>
+        <div class="post-full">
+            <h1>i saw u good, now i see u er, not so</h1>
+            <div class="post-date">22 October 2009</div>
+            <div class="post-body"><P>so last nite i saw mister ed online.....by way of background, ed is a small boy (since i'm grand old lady) whom we briefly shared a common failed biz venture together....then he went off to army and everytime when i see him online, he is on some hyped out mlm or internet marketing biz....i think we screwed him up big time.....why? becoz mr. rich, another ex partner in our failed biz venture, then told ed that he would be the youngest millionaire around....perhaps our failed venture didn't provide much warning bells to him about sleazy partners and oversell salesman....</P><P>anyway, so now he is some coach in internet marketing seminars...u know, those seminars that purported what 5 digit income u can make from home just by teaching u the skills to prep your online shop, blog etc for sales?</P><P>so our conversation went along like this last nite:</P><P><EM>me: so what you do ed?</EM></P><P><EM>ed: i'm one of the trainers there</EM></P><P><EM>me: that's pretty good, good career</EM></P><P><EM>ed: yeah</EM></P><P><EM>me: how long you been doing this?</EM></P><P><EM>ed: since army, about 2 years now</EM></P><P><EM>me: so your income good?</EM></P><P><EM>ed: so so only, coz there's profit sharing. So J (his main trainer cum boss) shares with me</EM></P><P><EM>me: so u get at least 5k right? (i know i'm bordering on personal/taboo territory, but i think when u are talking to a boy, u can safely ask that question...haha)</EM></P><P><EM>ed: no....i get x.xk amount (for the curious, it is abt a clerical staff pay with no degree ) for basic to cover</EM></P><P><EM>me: cpf??</EM></P><P><EM>ed: no cpf. my income is not on paper. just verbal</EM></P><P><EM>me: huh? verbal income?? or J tells u verbally abt profit sharing?</EM></P><P><EM>ed: yah, not written on paper. i just got xxk amount last 3 mths for profit</EM></P><P><EM>me: hmm, so including ur profit split, do u get 5k per mth? J's website sounds like he can easily make 10k per mth and he is teaching pple how to do that</EM></P><P><EM>ed: well, i target another xxk by year end...</EM></P><P><EM>me: so that's still below 5k per mth on annum basis. he gives u a car?</EM></P><P><EM>ed: nope, coz i work from home...but i intend to get one next year</EM></P><P><EM>me: so J basically makes alot of money, and has you as a partner, but gives u less than 5k per mth</EM></P><P><EM>ed: yeah</EM></P><P><EM>me: did you set a target with him on how much u want to make?</EM></P><P><EM>ed: never set...haha, just the xxk by year end (which in my opinion, is very low)</EM></P><P><EM>me: hmm, i thot trainers easily make 10k per mth</EM></P><P><EM>ed: if i'm the main trainer, right now J is the main one and he is the one selling the events</EM></P><P><EM>me: you are teaching them how to use internet to make money right?</EM></P><P><EM>ed: yeah</EM></P><P><EM>me: then why aren't u using internet to do biz urself? </EM></P><P><EM>ed: i'm running J's empire, where got time to run mine?</EM></P><P><EM>me: you run his empire and you are not paid for it, hmmm</EM></P><P><EM>ed: slowly next year come, i can do mine liao. that's why i told him not to put my name on paper and stuck in his company</EM></P><P><EM>me: you told him that? that he want to put u as partner on paper and u said no??</EM></P><P><EM>ed: partner don't earn as much as him, so why want to stay right? might as do my own and employ staff to run my own company</EM></P><P><EM>me: haha...if you think that's the better way</EM></P><P>reading the above, well, not entirely verbatim, i edited for ease of sharing....i dunno what to think of ed....and also realize alot of these trainers out there&nbsp;claiming to teach u how to make money for a nice chunk of ur savings in return, are just hocus pocus, most of them living in their la la land that one day they will have a nice empire on their own...</P><P>i wish ed the best....the beauty of youth is that we easily get suck into our world of idealism and grandeur of our deluded empire building plans...slap u a few times, u shud wake up right? i guess wisdom do comes with age and experience, but in some case, alot longer time and painful lessons are required...</P><P>of coz i might be wrong, when ed become a millionaire, i will be sure to update u all and bang my head against the wall!</P><P><EM></EM>&nbsp;</P><P><EM></EM>&nbsp;</P><P><EM></EM>&nbsp;</P><P><EM></EM>&nbsp;</P><P><EM></EM>&nbsp;</P></div>
+        </div>
+        <div class="post-siblings"><a href="automatic-midnight.html"><span class="label">← Older</span>automatic midnight</a><a style="text-align:right" href="come-on.html"><span class="label">Newer →</span>come on!</a></div>
     </div>
-    
-    <div class="footer">
-        <p>Originally published on Xanga</p>
-    </div>
+    <div class="footer">Originally published on Xanga</div>
 </body>
 </html>

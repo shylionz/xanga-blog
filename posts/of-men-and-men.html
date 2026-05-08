@@ -3,65 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>of men and men - thyfate's Xanga Blog</title>
+    <title>of men and men — thyfate's Xanga</title>
     <style>
-        * { box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background: #f5f5f5;
-            line-height: 1.6;
-        }
-        .nav {
-            margin-bottom: 20px;
-        }
-        .nav a {
-            text-decoration: none;
-            color: #0066cc;
-        }
-        h1 {
-            color: #333;
-        }
-        .post-date {
-            color: #666;
-            font-size: 0.9em;
-            margin-bottom: 20px;
-        }
-        .post-content {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            color: #333;
-        }
-        .post-content p {
-            margin: 15px 0;
-        }
-        .footer {
-            text-align: center;
-            color: #666;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #ddd;
-        }
-    </style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #f0ebe3;
+        color: #333;
+        line-height: 1.7;
+    }
+    .site-header {
+        background: #2c2c2c;
+        color: white;
+        padding: 24px 20px;
+        text-align: center;
+    }
+    .site-header h1 { font-size: 2em; font-weight: 700; margin-bottom: 4px; }
+    .site-header p { color: #aaa; font-size: 0.95em; }
+    .container {
+        max-width: 860px;
+        margin: 30px auto;
+        padding: 0 16px;
+    }
+    .post-card {
+        background: white;
+        border-radius: 10px;
+        padding: 22px 26px;
+        margin-bottom: 20px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        border-left: 4px solid #c8a96e;
+    }
+    .post-card .post-date {
+        font-size: 0.82em;
+        color: #888;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    .post-card h2 { font-size: 1.2em; margin-bottom: 10px; }
+    .post-card h2 a { text-decoration: none; color: #222; }
+    .post-card h2 a:hover { color: #c8a96e; }
+    .post-preview { color: #555; font-size: 0.95em; }
+    .read-more { display: inline-block; margin-top: 10px; color: #c8a96e; text-decoration: none; font-size: 0.9em; font-weight: 600; }
+    .read-more:hover { text-decoration: underline; }
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 30px 0;
+        flex-wrap: wrap;
+    }
+    .pagination a, .pagination span {
+        padding: 8px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 0.9em;
+        font-weight: 600;
+    }
+    .pagination a { background: white; color: #333; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .pagination a:hover { background: #c8a96e; color: white; }
+    .pagination .current { background: #c8a96e; color: white; }
+    .pagination .dots { color: #999; padding: 8px 4px; }
+    .footer {
+        text-align: center;
+        color: #999;
+        font-size: 0.85em;
+        padding: 30px 0 40px;
+    }
+    /* Post page */
+    .post-nav { margin-bottom: 24px; }
+    .post-nav a { color: #c8a96e; text-decoration: none; font-weight: 600; }
+    .post-nav a:hover { text-decoration: underline; }
+    .post-full {
+        background: white;
+        border-radius: 10px;
+        padding: 32px 36px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .post-full h1 { font-size: 1.7em; margin-bottom: 8px; }
+    .post-full .post-date { color: #888; font-size: 0.85em; margin-bottom: 24px; }
+    .post-body { color: #333; font-size: 1em; line-height: 1.8; }
+    .post-body p { margin-bottom: 14px; }
+    .post-body br { display: block; margin-bottom: 6px; }
+    .post-siblings {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 24px;
+        gap: 12px;
+    }
+    .post-siblings a {
+        background: white;
+        padding: 12px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #555;
+        font-size: 0.88em;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        max-width: 48%;
+    }
+    .post-siblings a:hover { color: #c8a96e; }
+    .post-siblings .label { color: #aaa; font-size: 0.8em; display: block; margin-bottom: 2px; }
+</style>
 </head>
 <body>
-    <div class="nav">
-        <a href="../index.html">← Back to all posts</a>
+    <div class="site-header">
+        <h1>thyfate's Xanga Blog</h1>
+        <p>Archive · 2005–2013</p>
     </div>
-    
-    <h1>of men and men</h1>
-    <div class="post-date">November 04, 2010</div>
-    
-    <div class="post-content">
-        i have just spent the last 5 days as part of a delegation to understand the business environment of khmer country...of a delegation of 34 people, there were just 4 women....the rest, are mostly self made business men, including several listed companies ceos<br><br>it was a general business mission, and my job was to understand more of the country pertaining to my company's trade....very soon, i was known as the sugar lady and pple wanted to know if i had sold any sugar.....of coz i was there to find sugar<br><br>i was originally apprehensive abt this mission at first, for i knew no one, and the idea of having to network for 5 days straight just drained the energy out of me....sure i love to socialize, provided they are my existing group of friends....meeting new people is fine in small doses, but not in an avalanche of meetings after meetings and smiling all the time....i don't want to accentuate my laugh lines....<br><br>of course the first day was aloof day, not just me...most pple are wary of each other....and since it was a more relaxing agenda, none of us wore our name tags....the dinner hosted had loud traditional music played live, so in a way, we could just mouth some words, make an inquiring expression like we are asking a question, and hope the fella sitting opposite you would just talk and talk and u can pretend to nod and listen amidst the deafening music....the organizer go around passing name cards and i tried to make small chat with the gentleman infront of me.....i gathered he is an investor and he doesn't seem too interested in talking to me....so i made a note of that....can't expect everyone to like me<br><br>second day i headed to the breakfast area, and most of the delegates were already there sitting in the 4 seater tables....i found one with 1 seat opening, but ironically seated there were the man seated opp me the night before, well it beats eating by myself alone...so i bravely asked if the seat was taken and plonk myself down....and i am glad i did for seated next to me, was the most funny and charming (not james bond type) elderly man who was chatty and animated....i couldn't remember much of what he said then, but over the next 3 days, i realized the delegate members surrounding me, are such veteran business men, that if only the mission last longer, i would learn so much from their experience....<br><br>what i learnt, is mostly hokkien...they spoke mainly hokkien, as towkays of their generation....they lamented how tough it is for pple our generation to make it in spore....and rattle off MPs and ministers name on first basis....<br><br>in any other settings, i would have view them with awe and prob won't talk to them in the way i did in this trip....i still have little clues about their exact backgrounds, save those who are listed ceos...but i knew enough from what they said, that they do not have to work yet relish working as it is fun....throw a couple hundred grand in one biz, if it takes off great, if not, time to move on....from sayings like this, i could form a picture....however they spoke to many with humility and like a grandfather teaching his grandson...it was easy to joke around and jab each other....except a few who were rather arrogant, the most humble ones, tend to be the most successful, and rarely take themselves seriously<br><br>it makes me think again, would the fruits of business be sweeter than that of a job? to plough and nurture a plantation under sun and rain where if weather and soil conditions are right, bears bountiful harvest but when not, leaves you with nothing? or just help the big fat conglomerate pick cherries off the tree but never get to eat it? <br><br>je pense je pense.......pour a long temp....<br><br><br><br>
+    <div class="container">
+        <div class="post-nav"><a href="../index.html">← All posts</a></div>
+        <div class="post-full">
+            <h1>of men and men</h1>
+            <div class="post-date">04 November 2010</div>
+            <div class="post-body">i have just spent the last 5 days as part of a delegation to understand the business environment of khmer country...of a delegation of 34 people, there were just 4 women....the rest, are mostly self made business men, including several listed companies ceos<br><br>it was a general business mission, and my job was to understand more of the country pertaining to my company's trade....very soon, i was known as the sugar lady and pple wanted to know if i had sold any sugar.....of coz i was there to find sugar<br><br>i was originally apprehensive abt this mission at first, for i knew no one, and the idea of having to network for 5 days straight just drained the energy out of me....sure i love to socialize, provided they are my existing group of friends....meeting new people is fine in small doses, but not in an avalanche of meetings after meetings and smiling all the time....i don't want to accentuate my laugh lines....<br><br>of course the first day was aloof day, not just me...most pple are wary of each other....and since it was a more relaxing agenda, none of us wore our name tags....the dinner hosted had loud traditional music played live, so in a way, we could just mouth some words, make an inquiring expression like we are asking a question, and hope the fella sitting opposite you would just talk and talk and u can pretend to nod and listen amidst the deafening music....the organizer go around passing name cards and i tried to make small chat with the gentleman infront of me.....i gathered he is an investor and he doesn't seem too interested in talking to me....so i made a note of that....can't expect everyone to like me<br><br>second day i headed to the breakfast area, and most of the delegates were already there sitting in the 4 seater tables....i found one with 1 seat opening, but ironically seated there were the man seated opp me the night before, well it beats eating by myself alone...so i bravely asked if the seat was taken and plonk myself down....and i am glad i did for seated next to me, was the most funny and charming (not james bond type) elderly man who was chatty and animated....i couldn't remember much of what he said then, but over the next 3 days, i realized the delegate members surrounding me, are such veteran business men, that if only the mission last longer, i would learn so much from their experience....<br><br>what i learnt, is mostly hokkien...they spoke mainly hokkien, as towkays of their generation....they lamented how tough it is for pple our generation to make it in spore....and rattle off MPs and ministers name on first basis....<br><br>in any other settings, i would have view them with awe and prob won't talk to them in the way i did in this trip....i still have little clues about their exact backgrounds, save those who are listed ceos...but i knew enough from what they said, that they do not have to work yet relish working as it is fun....throw a couple hundred grand in one biz, if it takes off great, if not, time to move on....from sayings like this, i could form a picture....however they spoke to many with humility and like a grandfather teaching his grandson...it was easy to joke around and jab each other....except a few who were rather arrogant, the most humble ones, tend to be the most successful, and rarely take themselves seriously<br><br>it makes me think again, would the fruits of business be sweeter than that of a job? to plough and nurture a plantation under sun and rain where if weather and soil conditions are right, bears bountiful harvest but when not, leaves you with nothing? or just help the big fat conglomerate pick cherries off the tree but never get to eat it? <br><br>je pense je pense.......pour a long temp....<br><br><br><br></div>
+        </div>
+        <div class="post-siblings"><a href="what-a-night.html"><span class="label">← Older</span>what a night</a><a style="text-align:right" href="prob-only-time.html"><span class="label">Newer →</span>prob only time...</a></div>
     </div>
-    
-    <div class="footer">
-        <p>Originally published on Xanga</p>
-    </div>
+    <div class="footer">Originally published on Xanga</div>
 </body>
 </html>

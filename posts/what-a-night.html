@@ -3,65 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>what a night - thyfate's Xanga Blog</title>
+    <title>what a night — thyfate's Xanga</title>
     <style>
-        * { box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background: #f5f5f5;
-            line-height: 1.6;
-        }
-        .nav {
-            margin-bottom: 20px;
-        }
-        .nav a {
-            text-decoration: none;
-            color: #0066cc;
-        }
-        h1 {
-            color: #333;
-        }
-        .post-date {
-            color: #666;
-            font-size: 0.9em;
-            margin-bottom: 20px;
-        }
-        .post-content {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            color: #333;
-        }
-        .post-content p {
-            margin: 15px 0;
-        }
-        .footer {
-            text-align: center;
-            color: #666;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #ddd;
-        }
-    </style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #f0ebe3;
+        color: #333;
+        line-height: 1.7;
+    }
+    .site-header {
+        background: #2c2c2c;
+        color: white;
+        padding: 24px 20px;
+        text-align: center;
+    }
+    .site-header h1 { font-size: 2em; font-weight: 700; margin-bottom: 4px; }
+    .site-header p { color: #aaa; font-size: 0.95em; }
+    .container {
+        max-width: 860px;
+        margin: 30px auto;
+        padding: 0 16px;
+    }
+    .post-card {
+        background: white;
+        border-radius: 10px;
+        padding: 22px 26px;
+        margin-bottom: 20px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        border-left: 4px solid #c8a96e;
+    }
+    .post-card .post-date {
+        font-size: 0.82em;
+        color: #888;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    .post-card h2 { font-size: 1.2em; margin-bottom: 10px; }
+    .post-card h2 a { text-decoration: none; color: #222; }
+    .post-card h2 a:hover { color: #c8a96e; }
+    .post-preview { color: #555; font-size: 0.95em; }
+    .read-more { display: inline-block; margin-top: 10px; color: #c8a96e; text-decoration: none; font-size: 0.9em; font-weight: 600; }
+    .read-more:hover { text-decoration: underline; }
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 30px 0;
+        flex-wrap: wrap;
+    }
+    .pagination a, .pagination span {
+        padding: 8px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 0.9em;
+        font-weight: 600;
+    }
+    .pagination a { background: white; color: #333; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .pagination a:hover { background: #c8a96e; color: white; }
+    .pagination .current { background: #c8a96e; color: white; }
+    .pagination .dots { color: #999; padding: 8px 4px; }
+    .footer {
+        text-align: center;
+        color: #999;
+        font-size: 0.85em;
+        padding: 30px 0 40px;
+    }
+    /* Post page */
+    .post-nav { margin-bottom: 24px; }
+    .post-nav a { color: #c8a96e; text-decoration: none; font-weight: 600; }
+    .post-nav a:hover { text-decoration: underline; }
+    .post-full {
+        background: white;
+        border-radius: 10px;
+        padding: 32px 36px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .post-full h1 { font-size: 1.7em; margin-bottom: 8px; }
+    .post-full .post-date { color: #888; font-size: 0.85em; margin-bottom: 24px; }
+    .post-body { color: #333; font-size: 1em; line-height: 1.8; }
+    .post-body p { margin-bottom: 14px; }
+    .post-body br { display: block; margin-bottom: 6px; }
+    .post-siblings {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 24px;
+        gap: 12px;
+    }
+    .post-siblings a {
+        background: white;
+        padding: 12px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #555;
+        font-size: 0.88em;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        max-width: 48%;
+    }
+    .post-siblings a:hover { color: #c8a96e; }
+    .post-siblings .label { color: #aaa; font-size: 0.8em; display: block; margin-bottom: 2px; }
+</style>
 </head>
 <body>
-    <div class="nav">
-        <a href="../index.html">← Back to all posts</a>
+    <div class="site-header">
+        <h1>thyfate's Xanga Blog</h1>
+        <p>Archive · 2005–2013</p>
     </div>
-    
-    <h1>what a night</h1>
-    <div class="post-date">October 16, 2010</div>
-    
-    <div class="post-content">
-        yesterday was a great day, despite me still feeling under the weather.....morning was spent attending brainy's church wedding, where i was mostly holed up in the children playroom watching the ceremony from inside....and playing with efron my god son!....caught up with friends from uni which sometimes made u wonder where has the time fly to? everyone looks the same still, maybe we are immortal!<br>then brought 38 and efron back to my home where he crawled all over the place and played with my mom.....then they left, and i collapsed in sheer exhaustion...ok, i exaggerated, the cough syrup made me drowsy and i fell asleep....woke up, stoned abit and went off to find jack in his hotel.....i brought cards and poker chips, so we played briefly before the rest of friends joined us .... we went downstair pretty early and somehow me and char became relegated to being at the recep table ticking name list.....jack has shrewdly got us to sit down to keep him company and for some reason, we ended up doing his work! ....<br>then the dinner....what a laugh i had in years....the best man speech was hilarious....and so is the bride's friend side....i never laughed so much and just as i thought to myself that's the most i have laughed in months, brainy up the stake even higher by launching into a song by jacky cheung titled something like love u alittle more everyday....<br>why's that funny? strangely in all my years knowing brainy, i always thought he can sing....he has a DJ voice, loves music, dances well...all things associated with good acoustic bearing in and out.....how wrong was i! if u have watched Cameron Diaz singing in my best friend's wedding, well, this is 10 x worse.....oh, did i mention brainy's mandarin is er, not as good as mine....so his song lyrics are basically in hanyu pin yin....so the serenade was mostly out of tune, barely decipherable and of coz hilarious.....<br>just as you thought he was done singing one verse, he launched into another verse....just when you thought he couldn't reach the pitch, he automatically drop his key by one octave without warning.....we laughed so much til our jaws hurt....to think he pick the king of heavenly king music to sing....bravo brainy.....it was so bad that it was so good....i think alot of us as we queued to say our typical goodbyes and farewell at the end of the dinner, told him that he was really bad....we really want to see the DVD since he videoed the whole thing.....<br><br>after our fake goodbyes, we went back to jack's room to play some high stake poker! of coz i didn't have a cent with me and he gamely put in 5 bucks for my buy-in making the pot a giantic 35 bucks, enough for a cab ride....halfway, we adjourned back to brainy's suite where i went all-in thinking i have literally nothing to lose....and of coz lost....then i went home.....slept at 230am....woke up at 7am and puked again.....and now blogged.....<br><br>i think my jaws are still aching...together with other parts of my body...<br><br>
+    <div class="container">
+        <div class="post-nav"><a href="../index.html">← All posts</a></div>
+        <div class="post-full">
+            <h1>what a night</h1>
+            <div class="post-date">16 October 2010</div>
+            <div class="post-body">yesterday was a great day, despite me still feeling under the weather.....morning was spent attending brainy's church wedding, where i was mostly holed up in the children playroom watching the ceremony from inside....and playing with efron my god son!....caught up with friends from uni which sometimes made u wonder where has the time fly to? everyone looks the same still, maybe we are immortal!<br>then brought 38 and efron back to my home where he crawled all over the place and played with my mom.....then they left, and i collapsed in sheer exhaustion...ok, i exaggerated, the cough syrup made me drowsy and i fell asleep....woke up, stoned abit and went off to find jack in his hotel.....i brought cards and poker chips, so we played briefly before the rest of friends joined us .... we went downstair pretty early and somehow me and char became relegated to being at the recep table ticking name list.....jack has shrewdly got us to sit down to keep him company and for some reason, we ended up doing his work! ....<br>then the dinner....what a laugh i had in years....the best man speech was hilarious....and so is the bride's friend side....i never laughed so much and just as i thought to myself that's the most i have laughed in months, brainy up the stake even higher by launching into a song by jacky cheung titled something like love u alittle more everyday....<br>why's that funny? strangely in all my years knowing brainy, i always thought he can sing....he has a DJ voice, loves music, dances well...all things associated with good acoustic bearing in and out.....how wrong was i! if u have watched Cameron Diaz singing in my best friend's wedding, well, this is 10 x worse.....oh, did i mention brainy's mandarin is er, not as good as mine....so his song lyrics are basically in hanyu pin yin....so the serenade was mostly out of tune, barely decipherable and of coz hilarious.....<br>just as you thought he was done singing one verse, he launched into another verse....just when you thought he couldn't reach the pitch, he automatically drop his key by one octave without warning.....we laughed so much til our jaws hurt....to think he pick the king of heavenly king music to sing....bravo brainy.....it was so bad that it was so good....i think alot of us as we queued to say our typical goodbyes and farewell at the end of the dinner, told him that he was really bad....we really want to see the DVD since he videoed the whole thing.....<br><br>after our fake goodbyes, we went back to jack's room to play some high stake poker! of coz i didn't have a cent with me and he gamely put in 5 bucks for my buy-in making the pot a giantic 35 bucks, enough for a cab ride....halfway, we adjourned back to brainy's suite where i went all-in thinking i have literally nothing to lose....and of coz lost....then i went home.....slept at 230am....woke up at 7am and puked again.....and now blogged.....<br><br>i think my jaws are still aching...together with other parts of my body...<br><br></div>
+        </div>
+        <div class="post-siblings"><a href="weak.html"><span class="label">← Older</span>weak...</a><a style="text-align:right" href="of-men-and-men.html"><span class="label">Newer →</span>of men and men</a></div>
     </div>
-    
-    <div class="footer">
-        <p>Originally published on Xanga</p>
-    </div>
+    <div class="footer">Originally published on Xanga</div>
 </body>
 </html>

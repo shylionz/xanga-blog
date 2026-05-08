@@ -3,65 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>gibberish - thyfate's Xanga Blog</title>
+    <title>gibberish — thyfate's Xanga</title>
     <style>
-        * { box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background: #f5f5f5;
-            line-height: 1.6;
-        }
-        .nav {
-            margin-bottom: 20px;
-        }
-        .nav a {
-            text-decoration: none;
-            color: #0066cc;
-        }
-        h1 {
-            color: #333;
-        }
-        .post-date {
-            color: #666;
-            font-size: 0.9em;
-            margin-bottom: 20px;
-        }
-        .post-content {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            color: #333;
-        }
-        .post-content p {
-            margin: 15px 0;
-        }
-        .footer {
-            text-align: center;
-            color: #666;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #ddd;
-        }
-    </style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #f0ebe3;
+        color: #333;
+        line-height: 1.7;
+    }
+    .site-header {
+        background: #2c2c2c;
+        color: white;
+        padding: 24px 20px;
+        text-align: center;
+    }
+    .site-header h1 { font-size: 2em; font-weight: 700; margin-bottom: 4px; }
+    .site-header p { color: #aaa; font-size: 0.95em; }
+    .container {
+        max-width: 860px;
+        margin: 30px auto;
+        padding: 0 16px;
+    }
+    .post-card {
+        background: white;
+        border-radius: 10px;
+        padding: 22px 26px;
+        margin-bottom: 20px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        border-left: 4px solid #c8a96e;
+    }
+    .post-card .post-date {
+        font-size: 0.82em;
+        color: #888;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    .post-card h2 { font-size: 1.2em; margin-bottom: 10px; }
+    .post-card h2 a { text-decoration: none; color: #222; }
+    .post-card h2 a:hover { color: #c8a96e; }
+    .post-preview { color: #555; font-size: 0.95em; }
+    .read-more { display: inline-block; margin-top: 10px; color: #c8a96e; text-decoration: none; font-size: 0.9em; font-weight: 600; }
+    .read-more:hover { text-decoration: underline; }
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 30px 0;
+        flex-wrap: wrap;
+    }
+    .pagination a, .pagination span {
+        padding: 8px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 0.9em;
+        font-weight: 600;
+    }
+    .pagination a { background: white; color: #333; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .pagination a:hover { background: #c8a96e; color: white; }
+    .pagination .current { background: #c8a96e; color: white; }
+    .pagination .dots { color: #999; padding: 8px 4px; }
+    .footer {
+        text-align: center;
+        color: #999;
+        font-size: 0.85em;
+        padding: 30px 0 40px;
+    }
+    /* Post page */
+    .post-nav { margin-bottom: 24px; }
+    .post-nav a { color: #c8a96e; text-decoration: none; font-weight: 600; }
+    .post-nav a:hover { text-decoration: underline; }
+    .post-full {
+        background: white;
+        border-radius: 10px;
+        padding: 32px 36px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .post-full h1 { font-size: 1.7em; margin-bottom: 8px; }
+    .post-full .post-date { color: #888; font-size: 0.85em; margin-bottom: 24px; }
+    .post-body { color: #333; font-size: 1em; line-height: 1.8; }
+    .post-body p { margin-bottom: 14px; }
+    .post-body br { display: block; margin-bottom: 6px; }
+    .post-siblings {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 24px;
+        gap: 12px;
+    }
+    .post-siblings a {
+        background: white;
+        padding: 12px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #555;
+        font-size: 0.88em;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        max-width: 48%;
+    }
+    .post-siblings a:hover { color: #c8a96e; }
+    .post-siblings .label { color: #aaa; font-size: 0.8em; display: block; margin-bottom: 2px; }
+</style>
 </head>
 <body>
-    <div class="nav">
-        <a href="../index.html">← Back to all posts</a>
+    <div class="site-header">
+        <h1>thyfate's Xanga Blog</h1>
+        <p>Archive · 2005–2013</p>
     </div>
-    
-    <h1>gibberish</h1>
-    <div class="post-date">September 22, 2011</div>
-    
-    <div class="post-content">
-        it's been a long while since i sat down infront of my lappy to blog...not that i have nothing to write, but there's too much traveling and happenings that i'm too lazy to write...<br><br>so let's summarize last week where i spent my birthday taking off to a remote part of indonesia....took me around 7 hours to arrive and was ushered into a VIP room where some local media was waiting. But at las, they were there for my prominent companion and speaking in bahasa so I just smile and nod like i know what they are talking about....flash my teeth and then escorted by police convoy, took a 2 hour mountaineous journey to the governor's residence.....<br><br>the journey was by no means easy....if you have been to genting highlands, just multiply the uphill ride twice...twice the time, twice the windiness and twice the usual speed you will drive...luckily i hadn't had dinner but i was naseous by the time i arrived...<br><br>the residence was grand, especially minutes before we were just passing through wooden huts in darkness...it wasn't taj mahal by any means, but i'm sure that's as close as a palace to them in these places....the chanderlier flickered ever so lightly, the only clue that electricity isn't stable and generators were kicking in....again, bahasa gibberish and i smile and nodded like i am in the loop when my mind was a 1,000 miles away....like wondering if the toilet is clean....<br><br>flies were everywhere....we sat down to eat, flies didn't go anywhere....i ate what i could, and avoided what i could....and was ushered to a hall seated full of people, mainly local parlimentary officials....there was a row of seats at the podium and i felt a nudge pushing me towards them...i sat uncomfortably in the plastic chairs, my bladder about to burst from all the water i drank and of coz, no visits to mr. cubicle...my short legs hover slightly above the floor....and i scooted alittle to the front to land them on the ground....it was an uncomfortable position, made worse when i had to nod, smile, and hold my bladder for the next 90 mins...<br><br>finally it was over...i rushed to the main residences only to be stopped by people who wanted to shake my hand...during the last 90 mins, i have no idea what was communicated...i heard my country mentioned a few times, pple gesturing to me and usually on cue, i would immediately smile and nod again...i was getting quite good at that....anyway, the slight obstacles didn't stop me and i zoomed in to the nearest toilet directed....i immediately turn around and went to my allocated room....<br><br>my room was specious, kind sized bed...comes with a tv and air conditioning...they gave me a tooth brush too....i walked to the toilet....it was spacious too....oh wait, something was missing...where's the basin? there was a concrete square tub with water in it, and a scoop....just one tap so meaning no hot water...<br><br>did i shower on my birthday? you guess....<br><br>anyway, i slept fitfully and next day in similar fashion, escorted by police convoy, i went my rounds to see the trees....<br><br>now, i'm tired to continue writing...in short, i did alot of nodding and smiling in between....listen to some insights provided by some ceos....kept a plane waiting....so, just some giberrish...<br><br><br><br>
+    <div class="container">
+        <div class="post-nav"><a href="../index.html">← All posts</a></div>
+        <div class="post-full">
+            <h1>gibberish</h1>
+            <div class="post-date">22 September 2011</div>
+            <div class="post-body">it's been a long while since i sat down infront of my lappy to blog...not that i have nothing to write, but there's too much traveling and happenings that i'm too lazy to write...<br><br>so let's summarize last week where i spent my birthday taking off to a remote part of indonesia....took me around 7 hours to arrive and was ushered into a VIP room where some local media was waiting. But at las, they were there for my prominent companion and speaking in bahasa so I just smile and nod like i know what they are talking about....flash my teeth and then escorted by police convoy, took a 2 hour mountaineous journey to the governor's residence.....<br><br>the journey was by no means easy....if you have been to genting highlands, just multiply the uphill ride twice...twice the time, twice the windiness and twice the usual speed you will drive...luckily i hadn't had dinner but i was naseous by the time i arrived...<br><br>the residence was grand, especially minutes before we were just passing through wooden huts in darkness...it wasn't taj mahal by any means, but i'm sure that's as close as a palace to them in these places....the chanderlier flickered ever so lightly, the only clue that electricity isn't stable and generators were kicking in....again, bahasa gibberish and i smile and nodded like i am in the loop when my mind was a 1,000 miles away....like wondering if the toilet is clean....<br><br>flies were everywhere....we sat down to eat, flies didn't go anywhere....i ate what i could, and avoided what i could....and was ushered to a hall seated full of people, mainly local parlimentary officials....there was a row of seats at the podium and i felt a nudge pushing me towards them...i sat uncomfortably in the plastic chairs, my bladder about to burst from all the water i drank and of coz, no visits to mr. cubicle...my short legs hover slightly above the floor....and i scooted alittle to the front to land them on the ground....it was an uncomfortable position, made worse when i had to nod, smile, and hold my bladder for the next 90 mins...<br><br>finally it was over...i rushed to the main residences only to be stopped by people who wanted to shake my hand...during the last 90 mins, i have no idea what was communicated...i heard my country mentioned a few times, pple gesturing to me and usually on cue, i would immediately smile and nod again...i was getting quite good at that....anyway, the slight obstacles didn't stop me and i zoomed in to the nearest toilet directed....i immediately turn around and went to my allocated room....<br><br>my room was specious, kind sized bed...comes with a tv and air conditioning...they gave me a tooth brush too....i walked to the toilet....it was spacious too....oh wait, something was missing...where's the basin? there was a concrete square tub with water in it, and a scoop....just one tap so meaning no hot water...<br><br>did i shower on my birthday? you guess....<br><br>anyway, i slept fitfully and next day in similar fashion, escorted by police convoy, i went my rounds to see the trees....<br><br>now, i'm tired to continue writing...in short, i did alot of nodding and smiling in between....listen to some insights provided by some ceos....kept a plane waiting....so, just some giberrish...<br><br><br><br></div>
+        </div>
+        <div class="post-siblings"><a href="an-exception.html"><span class="label">← Older</span>an exception</a><a style="text-align:right" href="it-s-me-but-don-t-feel-like-me.html"><span class="label">Newer →</span>it&#x27;s me but don&#x27;t feel like me</a></div>
     </div>
-    
-    <div class="footer">
-        <p>Originally published on Xanga</p>
-    </div>
+    <div class="footer">Originally published on Xanga</div>
 </body>
 </html>
